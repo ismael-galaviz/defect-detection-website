@@ -1,5 +1,13 @@
 export const translations = {
   en: {
+    ui: {
+      skipLink: "Skip to content",
+      menu: "Menu",
+      prevMonth: "Previous month",
+      nextMonth: "Next month",
+      mapLabel: "Map of Mexico with Tlaxcala highlighted",
+      closeNotice: "Close notice",
+    },
     nav: {
       home: 'Home',
       product: 'Product',
@@ -649,6 +657,14 @@ export const translations = {
   },
 
   es: {
+    ui: {
+      skipLink: "Saltar al contenido",
+      menu: "Menú",
+      prevMonth: "Mes anterior",
+      nextMonth: "Mes siguiente",
+      mapLabel: "Mapa de México con Tlaxcala resaltado",
+      closeNotice: "Cerrar aviso",
+    },
     nav: {
       home: 'Inicio',
       product: 'Producto',
@@ -1299,6 +1315,14 @@ export const translations = {
   },
 
   fr: {
+    ui: {
+      skipLink: "Aller au contenu",
+      menu: "Menu",
+      prevMonth: "Mois précédent",
+      nextMonth: "Mois suivant",
+      mapLabel: "Carte du Mexique avec Tlaxcala en évidence",
+      closeNotice: "Fermer l'avis",
+    },
     nav: {
       home: 'Accueil',
       product: 'Produit',

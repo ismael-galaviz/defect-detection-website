@@ -1,0 +1,497 @@
+/* Pattern styles (contract: specs/009-design-system/contracts/patterns.md). Design values only: no raw colours or font sizes. */
+
+/* ---- Page frame and header ---- */
+.vx-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  grid-template-areas: "header header" "main aside";
+  gap: var(--vx-space-5);
+  padding: var(--vx-space-5);
+  min-block-size: 100vh;
+}
+.vx-page__header {
+  grid-area: header;
+}
+.vx-page__main {
+  grid-area: main;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--vx-space-5);
+  align-content: start;
+  min-inline-size: 0;
+}
+.vx-page__aside {
+  grid-area: aside;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--vx-space-5);
+  align-content: start;
+  min-inline-size: 0;
+}
+@media (max-width: 900px) {
+  .vx-page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "header" "main" "aside";
+    padding: var(--vx-space-4);
+  }
+}
+
+.vx-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--vx-space-3) var(--vx-space-5);
+}
+.vx-header__title {
+  margin: 0;
+  font-size: var(--vx-size-xl);
+  font-weight: var(--vx-weight-strong);
+}
+.vx-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--vx-space-2);
+}
+.vx-header__status {
+  margin-inline-start: auto;
+}
+
+/* ---- Panel ---- */
+.vx-panel {
+  background: var(--vx-color-surface);
+  border: var(--vx-border-width) solid var(--vx-color-hairline);
+  border-radius: var(--vx-radius-panel);
+  box-shadow: var(--vx-elevation-panel);
+  padding: var(--vx-space-5);
+  min-inline-size: 0;
+}
+.vx-panel__title {
+  margin: 0 0 var(--vx-space-4);
+  font-size: var(--vx-size-md);
+  font-weight: var(--vx-weight-strong);
+}
+.vx-panel__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--vx-space-4);
+}
+.vx-panel__footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--vx-space-2);
+  margin-block-start: var(--vx-space-4);
+  padding-block-start: var(--vx-space-4);
+  border-block-start: var(--vx-border-width) solid var(--vx-color-hairline);
+}
+
+/* ---- Form field ---- */
+.vx-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "label label" "control unit" "hint hint" "error error";
+  gap: var(--vx-space-1) var(--vx-space-2);
+  align-items: center;
+}
+.vx-field__label {
+  grid-area: label;
+  font-weight: var(--vx-weight-medium);
+}
+.vx-field__control {
+  grid-area: control;
+  min-inline-size: 0;
+  min-block-size: var(--vx-control-md);
+  padding: var(--vx-space-1) var(--vx-space-3);
+  background: var(--vx-color-surface);
+  border: var(--vx-border-width) solid var(--vx-color-border);
+  border-radius: var(--vx-radius-control);
+}
+.vx-field__control:hover {
+  border-color: var(--vx-color-text-muted);
+}
+.vx-field__control:disabled {
+  background: var(--vx-color-bg);
+  color: var(--vx-color-text-muted);
+}
+.vx-field__control.is-error,
+.vx-field__control[aria-invalid="true"] {
+  border-color: var(--vx-color-error-fg);
+  border-width: 2px;
+}
+.vx-field__unit {
+  grid-area: unit;
+  color: var(--vx-color-text-muted);
+}
+.vx-field__hint {
+  grid-area: hint;
+  color: var(--vx-color-text-muted);
+  font-size: var(--vx-size-xs);
+}
+.vx-field__error {
+  grid-area: error;
+  color: var(--vx-color-error-fg);
+  font-size: var(--vx-size-xs);
+}
+
+/* ---- Button ---- */
+.vx-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--vx-space-2);
+  min-block-size: var(--vx-control-md);
+  padding: var(--vx-space-1) var(--vx-space-4);
+  background: var(--vx-color-surface);
+  color: var(--vx-color-text);
+  border: var(--vx-border-width) solid var(--vx-color-border);
+  border-radius: var(--vx-radius-control);
+  font-weight: var(--vx-weight-medium);
+  cursor: pointer;
+  transition: background var(--vx-motion-fast), border-color var(--vx-motion-fast);
+}
+.vx-button:hover {
+  border-color: var(--vx-color-accent);
+  color: var(--vx-color-accent);
+}
+.vx-button:active {
+  background: var(--vx-color-bg);
+}
+.vx-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.vx-button.is-primary {
+  background: var(--vx-color-accent-fill);
+  border-color: var(--vx-color-accent-fill);
+  color: var(--vx-color-on-accent);
+}
+.vx-button.is-primary:hover {
+  filter: brightness(1.1);
+  color: var(--vx-color-on-accent);
+}
+.vx-button.is-danger {
+  color: var(--vx-color-error-fg);
+  border-color: var(--vx-color-error-fg);
+}
+.vx-button.is-danger:hover {
+  background: var(--vx-color-error-bg);
+  color: var(--vx-color-error-fg);
+}
+.vx-button.is-small {
+  min-block-size: var(--vx-control-sm);
+  padding-block: 0;
+}
+.vx-button.is-quiet {
+  border-color: transparent;
+  background: transparent;
+}
+.vx-button.is-loading {
+  cursor: progress;
+}
+/* Busy indicator: the label stays; reduced motion stops the spin (base.css) and leaves a static ring. */
+.vx-button__spinner {
+  inline-size: 1em;
+  block-size: 1em;
+  border: 2px solid currentcolor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: vx-spin var(--vx-motion-spin) linear infinite;
+}
+@keyframes vx-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* A button that holds only an icon: square, quiet. Give it a name with `label`. */
+.vx-button.is-icon {
+  padding-inline: var(--vx-space-2);
+  min-inline-size: var(--vx-control-md);
+}
+.vx-button.is-icon.is-small {
+  min-inline-size: var(--vx-control-sm);
+}
+
+/* ---- Tabs ---- */
+.vx-tabs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--vx-space-1);
+  border-block-end: var(--vx-border-width) solid var(--vx-color-hairline);
+}
+.vx-tabs__tab {
+  padding: var(--vx-space-2) var(--vx-space-4);
+  background: transparent;
+  border: 0;
+  border-block-end: 3px solid transparent;
+  color: var(--vx-color-text-muted);
+  font-weight: var(--vx-weight-medium);
+  cursor: pointer;
+}
+.vx-tabs__tab:hover {
+  color: var(--vx-color-text);
+}
+.vx-tabs__tab[aria-selected="true"] {
+  color: var(--vx-color-text);
+  font-weight: var(--vx-weight-strong);
+  border-block-end-color: var(--vx-color-accent-fill);
+}
+.vx-tabs__panel {
+  padding-block-start: var(--vx-space-5);
+}
+
+/* ---- Table (may be dense) ---- */
+/* A table wider than its container scrolls inside this wrapper, never the page. Give the wrapper tabindex="0", role="region" and an aria-label. */
+.vx-table-wrap {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+.vx-table-wrap:focus-visible {
+  outline: 2px solid var(--vx-color-focus);
+  outline-offset: 2px;
+}
+.vx-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--vx-size-sm);
+}
+.vx-table__head,
+.vx-table th {
+  text-align: start;
+  font-weight: var(--vx-weight-strong);
+  color: var(--vx-color-text-muted);
+  border-block-end: var(--vx-border-width) solid var(--vx-color-border);
+}
+.vx-table__row:hover,
+.vx-table tbody tr:hover {
+  background: var(--vx-color-bg);
+}
+.vx-table__cell,
+.vx-table__head,
+.vx-table th,
+.vx-table td {
+  padding: var(--vx-space-2) var(--vx-space-3);
+  text-align: start;
+  border-block-end: var(--vx-border-width) solid var(--vx-color-hairline);
+}
+.vx-table .is-numeric {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Status ---- */
+.vx-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--vx-space-2);
+  padding: var(--vx-space-1) var(--vx-space-3);
+  border-radius: var(--vx-radius-control);
+  font-weight: var(--vx-weight-medium);
+  background: var(--vx-color-bg);
+  color: var(--vx-color-text-muted);
+}
+.vx-status__icon {
+  inline-size: 1em;
+  block-size: 1em;
+  flex: none;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vx-status-ok {
+  --vx-status-fg: var(--vx-color-ok-fg);
+  background: var(--vx-color-ok-bg);
+  color: var(--vx-color-ok-fg);
+}
+.vx-status-warning {
+  --vx-status-fg: var(--vx-color-warning-fg);
+  background: var(--vx-color-warning-bg);
+  color: var(--vx-color-warning-fg);
+}
+.vx-status-error {
+  --vx-status-fg: var(--vx-color-error-fg);
+  background: var(--vx-color-error-bg);
+  color: var(--vx-color-error-fg);
+}
+.vx-status-info {
+  --vx-status-fg: var(--vx-color-info-fg);
+  background: var(--vx-color-info-bg);
+  color: var(--vx-color-info-fg);
+}
+.vx-status-unknown {
+  background: var(--vx-color-bg);
+  color: var(--vx-color-text-muted);
+  border: var(--vx-border-width) dashed var(--vx-color-border);
+}
+
+/* ---- Banner ---- */
+.vx-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--vx-space-3) var(--vx-space-4);
+  padding: var(--vx-space-3) var(--vx-space-4);
+  border-radius: var(--vx-radius-control);
+  border-inline-start: 4px solid currentcolor;
+}
+.vx-banner__message {
+  flex: 1 1 16rem;
+  margin: 0;
+}
+.vx-banner__action {
+  margin-inline-start: auto;
+}
+/* A dismissible banner: its status icon is the close button. */
+.vx-banner__close {
+  display: inline-flex;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* A status badge with an explanation beside it. */
+.vx-status-value {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--vx-space-2);
+}
+
+/* ---- Empty, loading and error states ---- */
+.vx-empty,
+.vx-loading,
+.vx-error-state {
+  display: grid;
+  gap: var(--vx-space-2);
+  justify-items: start;
+  padding: var(--vx-space-6) var(--vx-space-5);
+  border: var(--vx-border-width) dashed var(--vx-color-border);
+  border-radius: var(--vx-radius-panel);
+  color: var(--vx-color-text-muted);
+}
+.vx-empty__title,
+.vx-error-state__title {
+  margin: 0;
+  color: var(--vx-color-text);
+  font-size: var(--vx-size-md);
+  font-weight: var(--vx-weight-strong);
+}
+.vx-empty__hint,
+.vx-error-state__detail {
+  margin: 0;
+}
+.vx-loading {
+  min-block-size: 8rem;
+  align-content: center;
+}
+.vx-loading__label::after {
+  content: "…";
+}
+.vx-error-state {
+  border-style: solid;
+  border-color: var(--vx-color-error-fg);
+  background: var(--vx-color-error-bg);
+  color: var(--vx-color-error-fg);
+}
+.vx-error-state__title {
+  color: var(--vx-color-error-fg);
+}
+
+/* ---- Confirmation ---- */
+.vx-confirm {
+  display: grid;
+  gap: var(--vx-space-3);
+  max-inline-size: 28rem;
+  padding: var(--vx-space-5);
+  background: var(--vx-color-surface);
+  border: var(--vx-border-width) solid var(--vx-color-border);
+  border-radius: var(--vx-radius-panel);
+  box-shadow: var(--vx-elevation-panel);
+}
+.vx-confirm__title {
+  margin: 0;
+  font-size: var(--vx-size-lg);
+  font-weight: var(--vx-weight-strong);
+}
+.vx-confirm__consequence {
+  margin: 0;
+  color: var(--vx-color-text-muted);
+}
+.vx-confirm > .vx-button {
+  justify-self: start;
+}
+
+/* ---- Readout ---- */
+.vx-readout {
+  display: grid;
+  gap: var(--vx-space-1);
+  padding: var(--vx-space-3) var(--vx-space-4);
+  background: var(--vx-color-bg);
+  border-radius: var(--vx-radius-control);
+}
+.vx-readout__label {
+  color: var(--vx-color-text-muted);
+  font-size: var(--vx-size-xs);
+}
+.vx-readout__value {
+  display: inline-block;
+  min-inline-size: 6ch;
+  text-align: end;
+  font-size: var(--vx-size-lg);
+  font-weight: var(--vx-weight-strong);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.vx-readout__unit {
+  color: var(--vx-color-text-muted);
+  font-size: var(--vx-size-sm);
+}
+
+/* ---- Neutral image area: no accent or semantic colour on or around the image ---- */
+.vx-image-area {
+  display: grid;
+  gap: var(--vx-space-2);
+}
+.vx-image-area__canvas {
+  min-block-size: 12rem;
+  overflow: auto;
+  background: var(--vx-color-bg);
+  border: var(--vx-border-width) solid var(--vx-color-hairline);
+  border-radius: var(--vx-radius-control);
+}
+.vx-image-area__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--vx-space-2);
+}
+
+/* ---- Skip link: hidden until it takes keyboard focus ---- */
+.vx-skip-link {
+  position: absolute;
+  inset-block-start: var(--vx-space-2);
+  inset-inline-start: var(--vx-space-2);
+  z-index: 10;
+  padding: var(--vx-space-2) var(--vx-space-4);
+  background: var(--vx-color-surface);
+  border: var(--vx-border-width) solid var(--vx-color-border);
+  border-radius: var(--vx-radius-control);
+  transform: translateY(-200%);
+}
+.vx-skip-link:focus {
+  transform: none;
+}
+
+/* ---- Touch screens (spec 024 FR-001): last, so it wins over the sizes above ---- */
+@media (pointer: coarse) {
+  .vx-button,
+  .vx-button.is-small,
+  .vx-field__control {
+    min-block-size: var(--vx-target-touch);
+  }
+  .vx-button.is-icon,
+  .vx-button.is-icon.is-small {
+    min-inline-size: var(--vx-target-touch);
+  }
+}

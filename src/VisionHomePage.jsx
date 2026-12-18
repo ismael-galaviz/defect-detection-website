@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useLanguage, localeFor } from './i18n.jsx'
 import { Icon } from './icons.jsx'
 import { useAuthSession, getCurrentUser, IS_DUMMY_LOGIN_ENABLED } from './auth.js'
+import { Button } from '@design/components'
 
 function formatDate(iso, lang) {
   return new Intl.DateTimeFormat(localeFor(lang), {
@@ -33,8 +34,8 @@ function SupportTicketForm({ s }) {
   return (
     <form className="ticket-form" onSubmit={handleSubmit}>
       <div className="form-row">
-        <label htmlFor="ticketSubject">{s.ticketSubject}</label>
-        <input
+        <label className="vx-field__label" htmlFor="ticketSubject">{s.ticketSubject}</label>
+        <input className="vx-field__control"
           id="ticketSubject"
           type="text"
           value={subject}
@@ -44,8 +45,8 @@ function SupportTicketForm({ s }) {
         />
       </div>
       <div className="form-row">
-        <label htmlFor="ticketDescription">{s.ticketDescription}</label>
-        <textarea
+        <label className="vx-field__label" htmlFor="ticketDescription">{s.ticketDescription}</label>
+        <textarea className="vx-field__control"
           id="ticketDescription"
           rows="3"
           value={description}
@@ -55,14 +56,14 @@ function SupportTicketForm({ s }) {
         />
       </div>
       <div className="form-row">
-        <label htmlFor="ticketPriority">{s.ticketPriority}</label>
-        <select id="ticketPriority" value={priority} onChange={(e) => setPriority(e.target.value)}>
+        <label className="vx-field__label" htmlFor="ticketPriority">{s.ticketPriority}</label>
+        <select className="vx-field__control" id="ticketPriority" value={priority} onChange={(e) => setPriority(e.target.value)}>
           <option value="low">{s.priorityOptions.low}</option>
           <option value="normal">{s.priorityOptions.normal}</option>
           <option value="high">{s.priorityOptions.high}</option>
         </select>
       </div>
-      <button type="submit" className="btn btn-dark">{s.ticketSubmit}</button>
+      <Button variant="primary" type="submit">{s.ticketSubmit}</Button>
     </form>
   )
 }
@@ -88,7 +89,7 @@ export default function VisionHomePage() {
   const nextPayment = payments[0]
 
   return (
-    <main>
+    <div>
       <section className="demo-hero">
         <div className="container">
           <h1>{v.greeting.replace('{name}', user.firstName)}</h1>
@@ -143,9 +144,7 @@ export default function VisionHomePage() {
                 <div className="vh-card-label">{v.nextPayment.title}</div>
                 <div className="vh-card-value">{v.nextPayment.label} {formatDate(nextPayment.date, lang)}</div>
                 {payments.length > 1 && (
-                  <button type="button" className="vh-link-btn" onClick={() => setShowAllPayments((s) => !s)}>
-                    {v.nextPayment.viewAll}
-                  </button>
+                  <Button variant="quiet" size="sm" onClick={() => setShowAllPayments((s) => !s)}>{v.nextPayment.viewAll}</Button>
                 )}
                 {showAllPayments && (
                   <ul className="vh-detail-list">
@@ -160,9 +159,7 @@ export default function VisionHomePage() {
                 <div className="vh-card-icon"><Icon name="percent" /></div>
                 <div className="vh-card-label">{v.amountDue.title}</div>
                 <div className="vh-card-value">{formatCurrency(nextPayment.amount, nextPayment.currency, lang)}</div>
-                <button type="button" className="vh-link-btn" onClick={() => setShowBillingDetail((s) => !s)}>
-                  {v.amountDue.viewDetail}
-                </button>
+                <Button variant="quiet" size="sm" onClick={() => setShowBillingDetail((s) => !s)}>{v.amountDue.viewDetail}</Button>
                 {showBillingDetail && (
                   <ul className="vh-detail-list">
                     {account.subscriptions.map((sub) => <li key={sub.name}>{sub.name}</li>)}
@@ -178,9 +175,7 @@ export default function VisionHomePage() {
               <h3>{v.support.title}</h3>
               <p>{v.support.body}</p>
               {!supportOpen ? (
-                <button type="button" className="btn btn-outline" onClick={() => setSupportOpen(true)}>
-                  {v.support.cta}
-                </button>
+                <Button onClick={() => setSupportOpen(true)}>{v.support.cta}</Button>
               ) : (
                 <SupportTicketForm s={v.support} />
               )}
@@ -196,6 +191,6 @@ export default function VisionHomePage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

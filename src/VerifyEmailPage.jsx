@@ -19,7 +19,7 @@ export default function VerifyEmailPage() {
   }, [])
 
   return (
-    <main>
+    <div>
       <section className="demo-hero">
         <div className="container">
           <h1>{status === 'success' ? a.successTitle : status === 'error' ? a.errorTitle : a.verifying}</h1>
@@ -44,6 +44,6 @@ export default function VerifyEmailPage() {
           )}
         </div>
       </section>
-    </main>
+    </div>
   )
 }

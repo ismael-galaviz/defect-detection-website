@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useLanguage } from './i18n.jsx'
 import { Icon } from './icons.jsx'
 import { recoverUsername } from './auth.js'
+import { Button } from '@design/components'
 
 export default function RecoverUsernamePage() {
   const { t } = useLanguage()
@@ -24,7 +25,7 @@ export default function RecoverUsernamePage() {
   }
 
   return (
-    <main>
+    <div>
       <section className="demo-hero">
         <div className="container">
           <span className="eyebrow">{a.eyebrow}</span>
@@ -49,10 +50,10 @@ export default function RecoverUsernamePage() {
             </div>
           ) : (
             <form className="lead-form auth-card" onSubmit={handleSubmit}>
-              <p className="section-sub" style={{ marginBottom: 22 }}>{a.sub}</p>
+              <p className="section-sub flush">{a.sub}</p>
               <div className="form-row">
-                <label htmlFor="email">{a.email}</label>
-                <input
+                <label className="vx-field__label" htmlFor="email">{a.email}</label>
+                <input className="vx-field__control"
                   id="email"
                   type="email"
                   value={email}
@@ -61,14 +62,12 @@ export default function RecoverUsernamePage() {
                   required
                 />
               </div>
-              <button type="submit" className="btn btn-dark" style={{ width: '100%' }} disabled={submitting}>
-                {submitting ? a.submitting : a.submit}
-              </button>
+              <Button variant="primary" type="submit" loading={submitting}>{submitting ? a.submitting : a.submit}</Button>
               <p className="auth-switch"><a href="#/login">{a.backToLogin}</a></p>
             </form>
           )}
         </div>
       </section>
-    </main>
+    </div>
   )
 }

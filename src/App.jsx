@@ -144,7 +144,7 @@ function Header() {
       <div className="container nav-wrap">
         <a href="#" className="logo">
           <span className="logo-mark" aria-hidden="true" />
-          VeritX Vision
+          Veritx Vision
         </a>
         <nav className="nav-links" ref={navRef}>
           <a href="#">{t.nav.home}</a>
@@ -737,7 +737,7 @@ function Footer() {
           <div className="footer-brand">
             <a href="#" className="logo">
               <span className="logo-mark" aria-hidden="true" />
-              VeritX Vision
+              Veritx Vision
             </a>
             <p>{t.footer.tagline}</p>
             <div className="footer-social">
@@ -767,7 +767,7 @@ function Footer() {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} VeritX Vision. {t.footer.rights}</span>
+          <span>© {new Date().getFullYear()} Veritx Vision. {t.footer.rights}</span>
         </div>
       </div>
     </footer>

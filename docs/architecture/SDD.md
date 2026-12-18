@@ -1,4 +1,4 @@
-# VeritX Vision — Website SDD (Software Design Document)
+# Veritx Vision — Website SDD (Software Design Document)
 
 **Purpose of this file:** a self-contained snapshot of the site's current state — structure, content,
 design decisions, and constraints — so a future session can make changes without re-reading every
@@ -11,7 +11,7 @@ Last verified against the live source on: 2026-08-14.
 
 ## 1. What this is
 
-A bilingual (Spanish/English) marketing website for **VeritX Vision**, a fictional/prototype product
+A bilingual (Spanish/English) marketing website for **Veritx Vision**, a fictional/prototype product
 by a company headquartered in Tlaxcala, Mexico, building an AI-powered fabric-defect-inspection system
 ("Vision A") for textile manufacturers. It is a single-page marketing site plus several satellite pages
 (Demo, Calculator, About) **and a client-only-simulated customer portal** (Login, Register, email
@@ -251,10 +251,10 @@ language-switcher flags (see §5).
 | `mail` | Contact info row | Email us |
 | `pin` | Contact info row, About facts | Location/HQ |
 | `gear` | How It Works integration card | Machine-integration/automation |
-| `target` | Why VeritX Vision card 1 | Industrial-grade accuracy |
-| `activity` | Why VeritX Vision card 2 | Real-time inline inspection |
-| `percent` | Why VeritX Vision card 3 | Accessible pricing |
-| `cloud` | Why VeritX Vision card 4 | Cloud or on-premises |
+| `target` | Why Veritx Vision card 1 | Industrial-grade accuracy |
+| `activity` | Why Veritx Vision card 2 | Real-time inline inspection |
+| `percent` | Why Veritx Vision card 3 | Accessible pricing |
+| `cloud` | Why Veritx Vision card 4 | Cloud or on-premises |
 | `globe` | About facts | "Where we serve" |
 | `chevronDown` | Nav dropdown / mobile accordion triggers | Expand/collapse indicator (rotates 180° via `.chev.open`) |
 | `clock` | Calculator, section 2 (labor hours); also reused for Vision Home's "next payment" and "schedule a meeting" cards | Time/hours |
@@ -321,7 +321,7 @@ border, for dark backgrounds), `.btn-dark` (navy bg, white text, used for the co
 
 **Card/section pattern reused across the site:** an icon in a small rounded square with a tinted cyan
 background (`rgba(0,212,255, .1–.15)`), a heading, a paragraph. This exact visual pattern is shared by
-Vision A features (`.vf-icon`), Use Cases cards (`.usecase-icon`), and the "Why VeritX Vision" cards
+Vision A features (`.vf-icon`), Use Cases cards (`.usecase-icon`), and the "Why Veritx Vision" cards
 (`.usecase-icon` reused via the `why-grid` class — see §9.7) — reuse this pattern rather than inventing
 a new card style when adding similar content.
 
@@ -399,7 +399,7 @@ In file order:
 - **`Comparison()`** (`id="comparison"`) — despite the id/name (kept for URL/nav-anchor stability), this
   is **not** a competitor-comparison table. It renders `t.comparison.cards` as a 4-card grid (class
   `usecases-grid why-grid` — reuses the use-cases card styling, `why-grid` just changes the grid to 4
-  columns). **This was deliberately reworked from an earlier "VeritX vs. Legacy Systems" two-column
+  columns). **This was deliberately reworked from an earlier "Veritx Vision vs. Legacy Systems" two-column
   table into standalone value-prop cards, per an explicit "don't compare to the competition" request.**
   Do not reintroduce a competitor/legacy-systems comparison here.
 - **`Specs()`** (`id="specs"`) — dark navy section, 4 stat cards (`t.specs.cards`).
@@ -467,7 +467,7 @@ export const translations = {
         { href: '#vision-a', label: 'Vision A' },
         { href: '#how-it-works', label: 'How It Works' },
         { href: '#use-cases', label: 'Use Cases' },
-        { href: '#comparison', label: 'Why VeritX' },
+        { href: '#comparison', label: 'Why Veritx Vision' },
         { href: '#specs', label: 'Specifications' },
       ],
       calculator: 'Calculator',
@@ -480,7 +480,7 @@ export const translations = {
     calculatorPage: {
       eyebrow: 'ROI Tool',
       title: 'Savings calculator',
-      intro: 'See how much VeritX Vision could save on your line. These are the three sources of measurable savings quality engineers use to justify the investment — adjust the numbers below for your own line; the defaults are illustrative examples.',
+      intro: 'See how much Veritx Vision could save on your line. These are the three sources of measurable savings quality engineers use to justify the investment — adjust the numbers below for your own line; the defaults are illustrative examples.',
       resultLabel: 'Annual savings',
       formulaLabel: 'View formula',
       sections: [
@@ -581,7 +581,7 @@ export const translations = {
       eyebrow: 'AI-Powered Fabric Inspection',
       titleStart: 'Catch every textile defect. ',
       titleAccent: 'Cut inspection costs by half.',
-      lead: 'VeritX Vision uses real-time computer vision and machine learning to detect fabric defects on the production line — delivering enterprise-grade quality control at a fraction of the cost of legacy inspection systems.',
+      lead: 'Veritx Vision uses real-time computer vision and machine learning to detect fabric defects on the production line — delivering enterprise-grade quality control at a fraction of the cost of legacy inspection systems.',
       ctaPrimary: 'Request Contact',
       ctaSecondary: 'See How It Works',
       stats: [
@@ -618,7 +618,7 @@ export const translations = {
         },
       ],
       tags: ['Pre-calibrated', 'Flexible installation', 'Open API', 'No line modifications'],
-      videoTitle: 'VeritX Vision video',
+      videoTitle: 'Veritx Vision video',
     },
     howItWorks: {
       eyebrow: 'How It Works',
@@ -648,7 +648,7 @@ export const translations = {
       ],
       integration: {
         title: 'Client-defined actions on severe defects',
-        body: "Vision A can talk directly to your line's control system to react automatically when a defect crosses a severity threshold you set. You define the rules and the actions — VeritX Vision executes them in real time.",
+        body: "Vision A can talk directly to your line's control system to react automatically when a defect crosses a severity threshold you set. You define the rules and the actions — Veritx Vision executes them in real time.",
         examples: [
           { icon: 'pause', rule: 'Severe defect detected 5+ times within 100 m', action: 'stop the line' },
           { icon: 'tag', rule: 'Severe defect detected', action: 'trigger the labeling unit to mark the defect' },
@@ -656,7 +656,7 @@ export const translations = {
       },
     },
     useCases: {
-      eyebrow: 'Where VeritX Fits',
+      eyebrow: 'Where Veritx Vision Fits',
       title: 'Coverage across your entire fabric line',
       sub: 'Deploy at one stage or across the full production flow — the system adapts to your setup.',
       cards: [
@@ -678,9 +678,9 @@ export const translations = {
       ],
     },
     comparison: {
-      eyebrow: 'Why VeritX Vision',
+      eyebrow: 'Why Veritx Vision',
       title: 'Precision, flexibility, and value — built into every unit',
-      sub: 'VeritX Vision combines industrial-grade AI detection with a pricing and deployment model designed to fit mills of any size.',
+      sub: 'Veritx Vision combines industrial-grade AI detection with a pricing and deployment model designed to fit mills of any size.',
       cards: [
         {
           icon: 'target',
@@ -700,7 +700,7 @@ export const translations = {
         {
           icon: 'cloud',
           title: 'Cloud or on-premises',
-          body: 'Deploy VeritX Vision in the cloud, on-premises, or a hybrid setup — your infrastructure, your rules.',
+          body: 'Deploy Veritx Vision in the cloud, on-premises, or a hybrid setup — your infrastructure, your rules.',
         },
       ],
     },
@@ -718,7 +718,7 @@ export const translations = {
     about: {
       eyebrow: 'About Us',
       title: 'Mexican engineering, built for textile manufacturers everywhere',
-      body: 'VeritX Vision started in Tlaxcala, Mexico, built by a team with years of hands-on experience in the textile industry, with a simple goal: bring AI-powered quality control within reach of textile mills of any size — not just the largest manufacturers. We combine computer vision, machine learning, and hardware designed to fit into real production lines, so quality control stops being a luxury only a few can afford.',
+      body: 'Veritx Vision started in Tlaxcala, Mexico, built by a team with years of hands-on experience in the textile industry, with a simple goal: bring AI-powered quality control within reach of textile mills of any size — not just the largest manufacturers. We combine computer vision, machine learning, and hardware designed to fit into real production lines, so quality control stops being a luxury only a few can afford.',
       facts: [
         { icon: 'pin', label: 'Headquarters', value: 'Tlaxcala, Mexico' },
         { icon: 'globe', label: 'Where we serve', value: 'Mexico, Latin America, and beyond' },
@@ -726,8 +726,8 @@ export const translations = {
     },
     contact: {
       eyebrow: 'Get In Touch',
-      title: 'Ready to see VeritX Vision on your line?',
-      body: "Tell us about your production setup and we'll schedule a personalized demo — in person or over video — to show how VeritX Vision fits into your process.",
+      title: 'Ready to see Veritx Vision on your line?',
+      body: "Tell us about your production setup and we'll schedule a personalized demo — in person or over video — to show how Veritx Vision fits into your process.",
       emailLabel: 'Email us',
       email: 'hello@veritxvision.com',
       locationLabel: 'Based in',
@@ -746,9 +746,9 @@ export const translations = {
       },
       privacy: {
         title: 'How we use your information',
-        summary: 'VeritX Vision collects the information you submit here only to respond to your request and schedule a demo.',
+        summary: 'Veritx Vision collects the information you submit here only to respond to your request and schedule a demo.',
         points: [
-          'We use your data solely to contact you about VeritX Vision and follow up on your request.',
+          'We use your data solely to contact you about Veritx Vision and follow up on your request.',
           'We never sell or share your information with third parties for marketing purposes.',
           'Your data is stored securely and kept only as long as needed to support your inquiry.',
           'You can request access, correction, or deletion of your data at any time by emailing hello@veritxvision.com.',
@@ -763,7 +763,7 @@ export const translations = {
         companyPlaceholder: 'Your mill or company',
         email: 'Work email',
         emailPlaceholder: 'jane@company.com',
-        stage: 'Where would you use VeritX Vision?',
+        stage: 'Where would you use Veritx Vision?',
         stagePlaceholder: 'Select a stage',
         stageOptions: [
           {
@@ -840,7 +840,7 @@ export const translations = {
         { href: '#vision-a', label: 'Vision A' },
         { href: '#how-it-works', label: 'Cómo funciona' },
         { href: '#use-cases', label: 'Casos de uso' },
-        { href: '#comparison', label: 'Por qué VeritX' },
+        { href: '#comparison', label: 'Por qué Veritx Vision' },
         { href: '#specs', label: 'Especificaciones' },
       ],
       calculator: 'Calculadora',
@@ -853,7 +853,7 @@ export const translations = {
     calculatorPage: {
       eyebrow: 'Herramienta ROI',
       title: 'Calculadora de ahorro',
-      intro: 'Descubre cuánto podría ahorrar VeritX Vision en tu línea. Estas son las tres fuentes de ahorro medible que los ingenieros de calidad usan para justificar la inversión — ajusta los números con los datos de tu línea; los valores por defecto son ejemplos ilustrativos.',
+      intro: 'Descubre cuánto podría ahorrar Veritx Vision en tu línea. Estas son las tres fuentes de ahorro medible que los ingenieros de calidad usan para justificar la inversión — ajusta los números con los datos de tu línea; los valores por defecto son ejemplos ilustrativos.',
       resultLabel: 'Ahorro anual',
       formulaLabel: 'Ver fórmula',
       sections: [
@@ -954,7 +954,7 @@ export const translations = {
       eyebrow: 'Inspección de telas con IA',
       titleStart: 'Detecta cada defecto textil. ',
       titleAccent: 'Reduce los costos de inspección a la mitad.',
-      lead: 'VeritX Vision utiliza visión por computadora y aprendizaje automático en tiempo real para detectar defectos en la tela sobre la línea de producción — control de calidad de nivel empresarial a una fracción del costo de los sistemas de inspección tradicionales.',
+      lead: 'Veritx Vision utiliza visión por computadora y aprendizaje automático en tiempo real para detectar defectos en la tela sobre la línea de producción — control de calidad de nivel empresarial a una fracción del costo de los sistemas de inspección tradicionales.',
       ctaPrimary: 'Solicitar contacto',
       ctaSecondary: 'Ver cómo funciona',
       stats: [
@@ -991,7 +991,7 @@ export const translations = {
         },
       ],
       tags: ['Precalibrada', 'Instalación flexible', 'API abierta', 'Sin modificar tu línea'],
-      videoTitle: 'Video de VeritX Vision',
+      videoTitle: 'Video de Veritx Vision',
     },
     howItWorks: {
       eyebrow: 'Cómo funciona',
@@ -1021,7 +1021,7 @@ export const translations = {
       ],
       integration: {
         title: 'Acciones definidas por el cliente ante defectos severos',
-        body: 'Vision A puede comunicarse directamente con el sistema de control de tu línea para reaccionar automáticamente cuando un defecto supera un umbral de severidad que tú definas. Tú defines las reglas y las acciones — VeritX Vision las ejecuta en tiempo real.',
+        body: 'Vision A puede comunicarse directamente con el sistema de control de tu línea para reaccionar automáticamente cuando un defecto supera un umbral de severidad que tú definas. Tú defines las reglas y las acciones — Veritx Vision las ejecuta en tiempo real.',
         examples: [
           { icon: 'pause', rule: 'Defecto severo detectado 5+ veces en 100 m', action: 'detener la línea' },
           { icon: 'tag', rule: 'Defecto severo detectado', action: 'activar la etiquetadora para marcar el defecto' },
@@ -1029,7 +1029,7 @@ export const translations = {
       },
     },
     useCases: {
-      eyebrow: 'Dónde encaja VeritX',
+      eyebrow: 'Dónde encaja Veritx Vision',
       title: 'Cobertura en toda tu línea de tela',
       sub: 'Instálalo en una etapa o a lo largo de todo el flujo de producción — el sistema se adapta a tu configuración.',
       cards: [
@@ -1051,9 +1051,9 @@ export const translations = {
       ],
     },
     comparison: {
-      eyebrow: 'Por qué VeritX Vision',
+      eyebrow: 'Por qué Veritx Vision',
       title: 'Precisión, flexibilidad y valor — en cada unidad',
-      sub: 'VeritX Vision combina detección con IA de nivel industrial con un modelo de precio y despliegue diseñado para fábricas de cualquier tamaño.',
+      sub: 'Veritx Vision combina detección con IA de nivel industrial con un modelo de precio y despliegue diseñado para fábricas de cualquier tamaño.',
       cards: [
         {
           icon: 'target',
@@ -1073,7 +1073,7 @@ export const translations = {
         {
           icon: 'cloud',
           title: 'En la nube o en sitio',
-          body: 'Despliega VeritX Vision en la nube, en sitio, o en un esquema híbrido — tu infraestructura, tus reglas.',
+          body: 'Despliega Veritx Vision en la nube, en sitio, o en un esquema híbrido — tu infraestructura, tus reglas.',
         },
       ],
     },
@@ -1091,7 +1091,7 @@ export const translations = {
     about: {
       eyebrow: 'Quiénes somos',
       title: 'Ingeniería mexicana, hecha para fabricantes textiles de todo el mundo',
-      body: 'VeritX Vision nació en Tlaxcala, México, de la mano de un equipo con años de experiencia en el sector textil, con un objetivo simple: poner el control de calidad con IA al alcance de fábricas textiles de cualquier tamaño — no solo de los fabricantes más grandes. Combinamos visión por computadora, aprendizaje automático y hardware diseñado para integrarse a líneas de producción reales, para que el control de calidad deje de ser un lujo al alcance de unos pocos.',
+      body: 'Veritx Vision nació en Tlaxcala, México, de la mano de un equipo con años de experiencia en el sector textil, con un objetivo simple: poner el control de calidad con IA al alcance de fábricas textiles de cualquier tamaño — no solo de los fabricantes más grandes. Combinamos visión por computadora, aprendizaje automático y hardware diseñado para integrarse a líneas de producción reales, para que el control de calidad deje de ser un lujo al alcance de unos pocos.',
       facts: [
         { icon: 'pin', label: 'Sede', value: 'Tlaxcala, México' },
         { icon: 'globe', label: 'A quién atendemos', value: 'México, Latinoamérica y el mundo' },
@@ -1099,8 +1099,8 @@ export const translations = {
     },
     contact: {
       eyebrow: 'Contáctanos',
-      title: '¿Listo para ver VeritX Vision en tu línea?',
-      body: 'Cuéntanos sobre tu configuración de producción y agendaremos una demo personalizada — presencial o por video — para mostrarte cómo VeritX Vision encaja en tu proceso.',
+      title: '¿Listo para ver Veritx Vision en tu línea?',
+      body: 'Cuéntanos sobre tu configuración de producción y agendaremos una demo personalizada — presencial o por video — para mostrarte cómo Veritx Vision encaja en tu proceso.',
       emailLabel: 'Escríbenos',
       email: 'hello@veritxvision.com',
       locationLabel: 'Ubicados en',
@@ -1119,9 +1119,9 @@ export const translations = {
       },
       privacy: {
         title: 'Cómo usamos tu información',
-        summary: 'VeritX Vision recopila la información que nos envíes en este formulario únicamente para responder tu solicitud y agendar una demo.',
+        summary: 'Veritx Vision recopila la información que nos envíes en este formulario únicamente para responder tu solicitud y agendar una demo.',
         points: [
-          'Usamos tus datos únicamente para contactarte sobre VeritX Vision y dar seguimiento a tu solicitud.',
+          'Usamos tus datos únicamente para contactarte sobre Veritx Vision y dar seguimiento a tu solicitud.',
           'Nunca vendemos ni compartimos tu información con terceros con fines de marketing.',
           'Tus datos se almacenan de forma segura y se conservan solo el tiempo necesario para atender tu solicitud.',
           'Puedes solicitar acceso, corrección o eliminación de tus datos en cualquier momento escribiendo a hello@veritxvision.com.',
@@ -1136,7 +1136,7 @@ export const translations = {
         companyPlaceholder: 'Tu fábrica o empresa',
         email: 'Correo de trabajo',
         emailPlaceholder: 'maria@empresa.com',
-        stage: '¿Dónde usarías VeritX Vision?',
+        stage: '¿Dónde usarías Veritx Vision?',
         stagePlaceholder: 'Selecciona una etapa',
         stageOptions: [
           {
@@ -1216,12 +1216,12 @@ These are product/brand decisions that were **explicitly requested** during deve
 casually reverse them without the user re-confirming — re-litigating them wastes a round-trip.
 
 1. **Default language is Spanish**, not browser-detected. English is opt-in via the header switcher.
-2. **No competitor comparisons anywhere on the site.** The "Why VeritX Vision" section was rewritten
-   from a "VeritX vs. Legacy Systems" table into standalone value-prop cards for exactly this reason.
+2. **No competitor comparisons anywhere on the site.** The "Why Veritx Vision" section was rewritten
+   from a "Veritx Vision vs. Legacy Systems" table into standalone value-prop cards for exactly this reason.
    Don't reintroduce head-to-head competitor framing (explicit or implied) in that section or elsewhere.
 3. **No specific installation-time promises** (e.g. "installs in < 48h"). Physical installation time
    varies by machine, so every mention of install time was changed to communicate **flexibility**
-   instead of a fixed duration — see the hero stat, Vision A tags, and the "Why VeritX Vision" cards.
+   instead of a fixed duration — see the hero stat, Vision A tags, and the "Why Veritx Vision" cards.
 4. **CTA copy is "Request Contact" / "Solicitar contacto"** everywhere (hero, contact form submit,
    calculator placeholder) — not "Request a Demo"/"Solicitar demo" (an earlier version used that
    wording; it was explicitly renamed).
@@ -1311,7 +1311,7 @@ casually reverse them without the user re-confirming — re-litigating them wast
     covered the three quantifiable savings) — authored to round out the business case with the kind of
     benefits that are hard to put a number on but still matter. Reuses the existing `.usecases-grid
     why-grid` / `.usecase-card` / `.usecase-icon` visual pattern (§7) rather than inventing new card
-    styling — icons: `shield`, `clipboard`, `spark`, `activity` (the last one reused from the "Why VeritX
+    styling — icons: `shield`, `clipboard`, `spark`, `activity` (the last one reused from the "Why Veritx Vision
     Vision" section).
 19. **The calculator has a currency selector** (`.calc-currency`, above the three formula sections) —
     `t.calculatorPage.currencyOptions` follows the **same grouping convention as the contact form's

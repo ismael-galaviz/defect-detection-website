@@ -1,6 +1,6 @@
-# VeritX Vision — Website
+# Veritx Vision — Website
 
-Trilingual (Spanish/English/French) marketing website for VeritX Vision, an AI-powered fabric defect
+Trilingual (Spanish/English/French) marketing website for Veritx Vision, an AI-powered fabric defect
 detection system for textile manufacturers. Includes a client-only simulated customer portal (login,
 registration, recovery, account dashboard) — see `docs/architecture/SDD.md` §14 for what's real versus
 simulated.

@@ -1,26 +1,19 @@
 <!--
 Sync Impact Report
 ==================
-Version change: 1.0.0 -> 1.1.0 (adopted in defect-detection-website; specialized for its stack)
+Version change: 1.x -> 2.0.0 (one shared constitution for every Veritx Vision repository)
 
-Modified principles: N/A (initial adoption)
-Added sections:
-  - Core Principles: I. Simplicity First (YAGNI), II. Test-First Development (NON-NEGOTIABLE unless opted out in ADR 001),
-    III. Modular & Independently Testable Components, IV. Observability & Debuggability,
-    V. Versioning & Breaking-Change Discipline, VI. Spec Before Code
-  - Quality & Security Standards
-  - Development Workflow & Review Process
-  - Governance
-Removed sections: none
+2.0.0 changes:
+  - The shared text (principles I-VI, standards, workflow, governance) is the same in every repository;
+    its master copy is veritx-hub/.specify/memory/constitution.md (governance change: MAJOR).
+  - Each repository's own rules moved under "Repository specifics".
+  - Workflow: one maintainer, owner approves every PR (wording from camera-calculator).
+  - Shortcut marker is `shortcut:` everywhere (camera-calculator used `ponytail:`).
 
-Templates requiring updates:
-  - .specify/templates/*: Constitution Check gate is generic; no edits needed.
-
-Follow-up TODOs: none. Principle II applies at the "minimal" level per ADR 001. Principle V applies
-  only to persisted formats (localStorage keys in src/auth.js) until a public API exists.
+Templates requiring updates: none (spec, plan, tasks and checklist templates are already shared).
 -->
 
-# VeritX Vision Website Constitution
+# Veritx Vision (website) Constitution
 
 ## Core Principles
 
@@ -92,9 +85,8 @@ unstated assumptions, and keeps humans and agents aligned on what "done" means.
 
 ## Quality & Security Standards
 
-All code MUST pass the CI checks (tests, build; lint/type-check once configured) before merge.
-User-facing copy MUST exist in all three site languages (es/en/fr). Features that only simulate
-backend behavior MUST say so in the UI and in `docs/architecture/SDD.md`. Secrets, credentials, and API keys MUST NOT be committed to the repository; use
+All code MUST pass linting and type-checking (where the language/tooling supports it) before
+merge. Secrets, credentials, and API keys MUST NOT be committed to the repository; use
 environment variables or a secrets manager instead. Changes touching authentication,
 authorization, or personal/sensitive data handling MUST be flagged in the PR description for
 focused security review, and MUST NOT introduce common OWASP Top 10 classes of vulnerability
@@ -102,8 +94,8 @@ focused security review, and MUST NOT introduce common OWASP Top 10 classes of v
 
 ## Development Workflow & Review Process
 
-All changes MUST go through review before merging to the main branch — self-merges of
-non-trivial changes are not permitted. When the Spec Kit workflow is in use, PRs SHOULD
+All changes MUST reach the main branch through a pull request that the owner approves; the
+project has one maintainer. When the Spec Kit workflow is in use, PRs SHOULD
 reference the spec and/or task(s) they implement. Automated checks (tests, lint, type-checks)
 MUST pass before a change is merged. Reviewers MUST verify compliance with the Core Principles
 above as part of review, not only functional correctness.
@@ -111,7 +103,7 @@ above as part of review, not only functional correctness.
 ## Governance
 
 This constitution supersedes all other development practices and guidance documents for this
-project when they conflict. Amendments require: (1) a documented rationale for the change,
+repository when they conflict. Amendments require: (1) a documented rationale for the change,
 (2) an update to this file with a version bump following the semantic versioning rules below,
 and (3) a propagation review of dependent templates (plan, spec, tasks, checklist) and any
 runtime guidance docs to keep them consistent with the amended principles.
@@ -126,4 +118,16 @@ violation of Principle I (Simplicity First) MUST be explicitly justified in the 
 or rejected. Use CLAUDE.md (or an equivalent agent-guidance file), when present, for day-to-day
 runtime development guidance that supplements — but never overrides — this constitution.
 
-**Version**: 1.1.0 | **Ratified**: 2026-10-08 | **Last Amended**: 2026-10-31
+**One constitution for every Veritx Vision repository**: the shared text above this line is the same
+in every repository. Its master copy is `.specify/memory/constitution.md` in `veritx-hub`. Amend the
+master first, then copy the shared text into each repository by hand in the same round of PRs.
+A repository adds its own rules only under *Repository specifics* below; they may add to the shared
+principles, never contradict them. Deliberate shortcuts in code are marked with a `shortcut:` comment.
+
+**Version**: 2.0.0 | **Ratified**: 2026-10-08 | **Last Amended**: 2026-12-18
+
+## Repository specifics
+
+All code MUST pass the CI checks (tests, build; lint and type-check once configured) before merge.
+User-facing copy MUST exist in all three site languages (es/en/fr). Features that only simulate
+backend behavior MUST say so in the UI and in `docs/architecture/SDD.md`.

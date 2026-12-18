@@ -10,7 +10,7 @@ its format; delete entries whose *Remove when* holds. A `SessionStart` hook flag
 *Review by* date — relay that to the owner.
 
 ## Project
-- VeritX Vision marketing site + client-only simulated customer portal. Stack: React 18 + Vite 5,
+- Veritx Vision marketing site + client-only simulated customer portal. Stack: React 18 + Vite 5,
   plain CSS, Vitest, Vercel (`docs/decisions/001-stack.md`). No backend yet; when built it will be
   hosted on Railway (runtime/DB decided in its spec, issue #8).
 - Read `docs/architecture/SDD.md` before changing content or behavior — §10 holds established

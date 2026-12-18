@@ -7,7 +7,7 @@ export const translations = {
         { href: '#vision-a', label: 'Vision A' },
         { href: '#how-it-works', label: 'How It Works' },
         { href: '#use-cases', label: 'Use Cases' },
-        { href: '#comparison', label: 'Why VeritX' },
+        { href: '#comparison', label: 'Why Veritx Vision' },
         { href: '#specs', label: 'Specifications' },
       ],
       calculator: 'Calculate Savings',
@@ -20,7 +20,7 @@ export const translations = {
     calculatorPage: {
       eyebrow: 'ROI Tool',
       title: 'Savings calculator',
-      intro: 'See how much VeritX Vision could save on your line. These are the three sources of measurable savings quality engineers use to justify the investment — adjust the numbers below for your own line; the defaults are illustrative examples.',
+      intro: 'See how much Veritx Vision could save on your line. These are the three sources of measurable savings quality engineers use to justify the investment — adjust the numbers below for your own line; the defaults are illustrative examples.',
       resultLabel: 'Annual savings',
       formulaLabel: 'View formula',
       currencyLabel: 'Currency',
@@ -162,7 +162,7 @@ export const translations = {
       eyebrow: 'AI-Powered Fabric Inspection',
       titleStart: 'Catch every textile defect. ',
       titleAccent: 'Cut inspection costs by half.',
-      lead: 'VeritX Vision uses real-time computer vision and machine learning to detect fabric defects on the production line — delivering enterprise-grade quality control at a fraction of the cost of legacy inspection systems.',
+      lead: 'Veritx Vision uses real-time computer vision and machine learning to detect fabric defects on the production line — delivering enterprise-grade quality control at a fraction of the cost of legacy inspection systems.',
       ctaPrimary: 'Request Contact',
       ctaSecondary: 'See How It Works',
       stats: [
@@ -198,7 +198,7 @@ export const translations = {
           body: 'Works across fabric types, widths, and line speeds. Start with a single unit at final inspection or scale to full-line coverage — in the cloud or on-premises.',
         },
       ],
-      videoTitle: 'VeritX Vision video',
+      videoTitle: 'Veritx Vision video',
     },
     howItWorks: {
       eyebrow: 'How It Works',
@@ -228,7 +228,7 @@ export const translations = {
       ],
       integration: {
         title: 'Client-defined actions on severe defects',
-        body: "Vision A can talk directly to your line's control system to react automatically when a defect crosses a severity threshold you set. You define the rules and the actions — VeritX Vision executes them in real time.",
+        body: "Vision A can talk directly to your line's control system to react automatically when a defect crosses a severity threshold you set. You define the rules and the actions — Veritx Vision executes them in real time.",
         examples: [
           { icon: 'pause', rule: 'Severe defect detected 5+ times within 100 m', action: 'stop the line' },
           { icon: 'tag', rule: 'Severe defect detected', action: 'trigger the labeling unit to mark the defect' },
@@ -236,7 +236,7 @@ export const translations = {
       },
     },
     useCases: {
-      eyebrow: 'Where VeritX Fits',
+      eyebrow: 'Where Veritx Vision Fits',
       title: 'Coverage across your entire fabric line',
       sub: 'Deploy at one stage or across the full production flow — the system adapts to your setup.',
       cards: [
@@ -258,9 +258,9 @@ export const translations = {
       ],
     },
     comparison: {
-      eyebrow: 'Why VeritX Vision',
+      eyebrow: 'Why Veritx Vision',
       title: 'Precision, flexibility, and value — built into every unit',
-      sub: 'VeritX Vision combines industrial-grade AI detection with a pricing and deployment model designed to fit mills of any size.',
+      sub: 'Veritx Vision combines industrial-grade AI detection with a pricing and deployment model designed to fit mills of any size.',
       cards: [
         {
           icon: 'target',
@@ -280,7 +280,7 @@ export const translations = {
         {
           icon: 'cloud',
           title: 'Cloud or on-premises',
-          body: 'Deploy VeritX Vision in the cloud, on-premises, or a hybrid setup — your infrastructure, your rules.',
+          body: 'Deploy Veritx Vision in the cloud, on-premises, or a hybrid setup — your infrastructure, your rules.',
         },
       ],
     },
@@ -298,7 +298,7 @@ export const translations = {
     about: {
       eyebrow: 'About Us',
       title: 'Mexican engineering, built for textile manufacturers everywhere',
-      body: 'VeritX Vision started in Tlaxcala, Mexico, built by a team with years of hands-on experience in the textile industry, with a simple goal: bring AI-powered quality control within reach of textile mills of any size — not just the largest manufacturers. We combine computer vision, machine learning, and hardware designed to fit into real production lines, so quality control stops being a luxury only a few can afford.',
+      body: 'Veritx Vision started in Tlaxcala, Mexico, built by a team with years of hands-on experience in the textile industry, with a simple goal: bring AI-powered quality control within reach of textile mills of any size — not just the largest manufacturers. We combine computer vision, machine learning, and hardware designed to fit into real production lines, so quality control stops being a luxury only a few can afford.',
       facts: [
         { icon: 'pin', label: 'Headquarters', value: 'Tlaxcala, Mexico' },
         { icon: 'globe', label: 'Where we serve', value: 'Mexico, Latin America, and beyond' },
@@ -318,11 +318,11 @@ export const translations = {
       eyebrow: 'Legal',
       title: 'Privacy Policy',
       updated: 'Last updated: August 2026',
-      intro: 'At VeritX Vision we take the privacy of your data seriously. This notice explains what information we collect through this site, how we use it, and what rights you have over it.',
+      intro: 'At Veritx Vision we take the privacy of your data seriously. This notice explains what information we collect through this site, how we use it, and what rights you have over it.',
       sections: [
         {
           heading: 'Who we are',
-          body: 'VeritX Vision is a company based in Tlaxcala, Mexico, focused on AI-powered textile inspection. If you have questions about this notice or your data, you can write to us at hello@veritxvision.com.',
+          body: 'Veritx Vision is a company based in Tlaxcala, Mexico, focused on AI-powered textile inspection. If you have questions about this notice or your data, you can write to us at hello@veritxvision.com.',
         },
         {
           heading: 'Information we collect',
@@ -339,7 +339,7 @@ export const translations = {
             'To respond to your contact request and schedule a demo.',
             'To give you access to your account and subscription information, if you register.',
             'To follow up on your technical support requests.',
-            'To improve VeritX Vision and better understand the needs of textile manufacturers like you.',
+            'To improve Veritx Vision and better understand the needs of textile manufacturers like you.',
           ],
         },
         {
@@ -378,8 +378,8 @@ export const translations = {
     },
     contact: {
       eyebrow: 'Get In Touch',
-      title: 'Ready to see VeritX Vision on your line?',
-      body: "Tell us about your production setup and we'll schedule a personalized demo — in person or over video — to show how VeritX Vision fits into your process.",
+      title: 'Ready to see Veritx Vision on your line?',
+      body: "Tell us about your production setup and we'll schedule a personalized demo — in person or over video — to show how Veritx Vision fits into your process.",
       emailLabel: 'Email us',
       email: 'hello@veritxvision.com',
       locationLabel: 'Based in',
@@ -403,9 +403,9 @@ export const translations = {
       },
       privacy: {
         title: 'How we use your information',
-        summary: 'VeritX Vision collects the information you submit here only to respond to your request and schedule a demo.',
+        summary: 'Veritx Vision collects the information you submit here only to respond to your request and schedule a demo.',
         points: [
-          'We use your data solely to contact you about VeritX Vision and follow up on your request.',
+          'We use your data solely to contact you about Veritx Vision and follow up on your request.',
           'We never sell or share your information with third parties for marketing purposes.',
           'Your data is stored securely and kept only as long as needed to support your inquiry.',
           'You can request access, correction, or deletion of your data at any time by emailing hello@veritxvision.com.',
@@ -420,7 +420,7 @@ export const translations = {
         companyPlaceholder: 'Your mill or company',
         email: 'Work email',
         emailPlaceholder: 'jane@company.com',
-        stage: 'Where would you use VeritX Vision?',
+        stage: 'Where would you use Veritx Vision?',
         stagePlaceholder: 'Select a stage',
         stageOptions: [
           {
@@ -499,7 +499,7 @@ export const translations = {
       login: {
         eyebrow: 'Customer Portal',
         title: 'Log in to your account',
-        sub: 'Access your VeritX Vision subscriptions, billing, and support.',
+        sub: 'Access your Veritx Vision subscriptions, billing, and support.',
         identifier: 'Email or username',
         identifierPlaceholder: 'jane@company.com',
         password: 'Password',
@@ -521,7 +521,7 @@ export const translations = {
       register: {
         eyebrow: 'Customer Portal',
         title: 'Create your account',
-        sub: 'Register to manage your VeritX Vision subscriptions and support requests.',
+        sub: 'Register to manage your Veritx Vision subscriptions and support requests.',
         firstName: 'First name(s)',
         lastName: 'Last name(s)',
         email: 'Email',
@@ -656,7 +656,7 @@ export const translations = {
         { href: '#vision-a', label: 'Vision A' },
         { href: '#how-it-works', label: 'Cómo funciona' },
         { href: '#use-cases', label: 'Casos de uso' },
-        { href: '#comparison', label: 'Por qué VeritX' },
+        { href: '#comparison', label: 'Por qué Veritx Vision' },
         { href: '#specs', label: 'Especificaciones' },
       ],
       calculator: 'Calcular ahorros',
@@ -669,7 +669,7 @@ export const translations = {
     calculatorPage: {
       eyebrow: 'Herramienta ROI',
       title: 'Calculadora de ahorro',
-      intro: 'Descubre cuánto podría ahorrar VeritX Vision en tu línea. Estas son las tres fuentes de ahorro medible que los ingenieros de calidad usan para justificar la inversión — ajusta los números con los datos de tu línea; los valores por defecto son ejemplos ilustrativos.',
+      intro: 'Descubre cuánto podría ahorrar Veritx Vision en tu línea. Estas son las tres fuentes de ahorro medible que los ingenieros de calidad usan para justificar la inversión — ajusta los números con los datos de tu línea; los valores por defecto son ejemplos ilustrativos.',
       resultLabel: 'Ahorro anual',
       formulaLabel: 'Ver fórmula',
       currencyLabel: 'Moneda',
@@ -811,7 +811,7 @@ export const translations = {
       eyebrow: 'Inspección de telas con IA',
       titleStart: 'Detecta cada defecto textil. ',
       titleAccent: 'Reduce los costos de inspección a la mitad.',
-      lead: 'VeritX Vision utiliza visión por computadora y aprendizaje automático en tiempo real para detectar defectos en la tela sobre la línea de producción — control de calidad de nivel empresarial a una fracción del costo de los sistemas de inspección tradicionales.',
+      lead: 'Veritx Vision utiliza visión por computadora y aprendizaje automático en tiempo real para detectar defectos en la tela sobre la línea de producción — control de calidad de nivel empresarial a una fracción del costo de los sistemas de inspección tradicionales.',
       ctaPrimary: 'Solicitar contacto',
       ctaSecondary: 'Ver cómo funciona',
       stats: [
@@ -847,7 +847,7 @@ export const translations = {
           body: 'Funciona con distintos tipos de tela, anchos y velocidades de línea. Empieza con una unidad en inspección final o escala a cobertura total — en la nube o en sitio.',
         },
       ],
-      videoTitle: 'Video de VeritX Vision',
+      videoTitle: 'Video de Veritx Vision',
     },
     howItWorks: {
       eyebrow: 'Cómo funciona',
@@ -877,7 +877,7 @@ export const translations = {
       ],
       integration: {
         title: 'Acciones definidas por el cliente ante defectos severos',
-        body: 'Vision A puede comunicarse directamente con el sistema de control de tu línea para reaccionar automáticamente cuando un defecto supera un umbral de severidad que tú definas. Tú defines las reglas y las acciones — VeritX Vision las ejecuta en tiempo real.',
+        body: 'Vision A puede comunicarse directamente con el sistema de control de tu línea para reaccionar automáticamente cuando un defecto supera un umbral de severidad que tú definas. Tú defines las reglas y las acciones — Veritx Vision las ejecuta en tiempo real.',
         examples: [
           { icon: 'pause', rule: 'Defecto severo detectado 5+ veces en 100 m', action: 'detener la línea' },
           { icon: 'tag', rule: 'Defecto severo detectado', action: 'activar la etiquetadora para marcar el defecto' },
@@ -885,7 +885,7 @@ export const translations = {
       },
     },
     useCases: {
-      eyebrow: 'Dónde encaja VeritX',
+      eyebrow: 'Dónde encaja Veritx Vision',
       title: 'Cobertura en toda tu línea de tela',
       sub: 'Instálalo en una etapa o a lo largo de todo el flujo de producción — el sistema se adapta a tu configuración.',
       cards: [
@@ -907,9 +907,9 @@ export const translations = {
       ],
     },
     comparison: {
-      eyebrow: 'Por qué VeritX Vision',
+      eyebrow: 'Por qué Veritx Vision',
       title: 'Precisión, flexibilidad y valor — en cada unidad',
-      sub: 'VeritX Vision combina detección con IA de nivel industrial con un modelo de precio y despliegue diseñado para fábricas de cualquier tamaño.',
+      sub: 'Veritx Vision combina detección con IA de nivel industrial con un modelo de precio y despliegue diseñado para fábricas de cualquier tamaño.',
       cards: [
         {
           icon: 'target',
@@ -929,7 +929,7 @@ export const translations = {
         {
           icon: 'cloud',
           title: 'En la nube o en sitio',
-          body: 'Despliega VeritX Vision en la nube, en sitio, o en un esquema híbrido — tu infraestructura, tus reglas.',
+          body: 'Despliega Veritx Vision en la nube, en sitio, o en un esquema híbrido — tu infraestructura, tus reglas.',
         },
       ],
     },
@@ -947,7 +947,7 @@ export const translations = {
     about: {
       eyebrow: 'Quiénes somos',
       title: 'Ingeniería mexicana, hecha para fabricantes textiles de todo el mundo',
-      body: 'VeritX Vision nació en Tlaxcala, México, de la mano de un equipo con años de experiencia en el sector textil, con un objetivo simple: poner el control de calidad con IA al alcance de fábricas textiles de cualquier tamaño — no solo de los fabricantes más grandes. Combinamos visión por computadora, aprendizaje automático y hardware diseñado para integrarse a líneas de producción reales, para que el control de calidad deje de ser un lujo al alcance de unos pocos.',
+      body: 'Veritx Vision nació en Tlaxcala, México, de la mano de un equipo con años de experiencia en el sector textil, con un objetivo simple: poner el control de calidad con IA al alcance de fábricas textiles de cualquier tamaño — no solo de los fabricantes más grandes. Combinamos visión por computadora, aprendizaje automático y hardware diseñado para integrarse a líneas de producción reales, para que el control de calidad deje de ser un lujo al alcance de unos pocos.',
       facts: [
         { icon: 'pin', label: 'Sede', value: 'Tlaxcala, México' },
         { icon: 'globe', label: 'A quién atendemos', value: 'México, Latinoamérica y el mundo' },
@@ -967,11 +967,11 @@ export const translations = {
       eyebrow: 'Legal',
       title: 'Aviso de privacidad',
       updated: 'Última actualización: agosto de 2026',
-      intro: 'En VeritX Vision nos tomamos en serio la privacidad de tus datos. Este aviso explica qué información recopilamos a través de este sitio, cómo la usamos y qué derechos tienes sobre ella.',
+      intro: 'En Veritx Vision nos tomamos en serio la privacidad de tus datos. Este aviso explica qué información recopilamos a través de este sitio, cómo la usamos y qué derechos tienes sobre ella.',
       sections: [
         {
           heading: 'Quiénes somos',
-          body: 'VeritX Vision es una empresa con sede en Tlaxcala, México, dedicada a la inspección textil con inteligencia artificial. Si tienes dudas sobre este aviso o sobre tus datos, puedes escribirnos a hello@veritxvision.com.',
+          body: 'Veritx Vision es una empresa con sede en Tlaxcala, México, dedicada a la inspección textil con inteligencia artificial. Si tienes dudas sobre este aviso o sobre tus datos, puedes escribirnos a hello@veritxvision.com.',
         },
         {
           heading: 'Información que recopilamos',
@@ -988,7 +988,7 @@ export const translations = {
             'Para responder tu solicitud de contacto y agendar una demostración.',
             'Para darte acceso a tu cuenta y a la información de tu suscripción, si te registras.',
             'Para dar seguimiento a tus solicitudes de soporte técnico.',
-            'Para mejorar VeritX Vision y entender mejor las necesidades de fabricantes textiles como tú.',
+            'Para mejorar Veritx Vision y entender mejor las necesidades de fabricantes textiles como tú.',
           ],
         },
         {
@@ -1027,8 +1027,8 @@ export const translations = {
     },
     contact: {
       eyebrow: 'Contáctanos',
-      title: '¿Listo para ver VeritX Vision en tu línea?',
-      body: 'Cuéntanos sobre tu configuración de producción y agendaremos una demo personalizada — presencial o por video — para mostrarte cómo VeritX Vision encaja en tu proceso.',
+      title: '¿Listo para ver Veritx Vision en tu línea?',
+      body: 'Cuéntanos sobre tu configuración de producción y agendaremos una demo personalizada — presencial o por video — para mostrarte cómo Veritx Vision encaja en tu proceso.',
       emailLabel: 'Escríbenos',
       email: 'hello@veritxvision.com',
       locationLabel: 'Ubicados en',
@@ -1052,9 +1052,9 @@ export const translations = {
       },
       privacy: {
         title: 'Cómo usamos tu información',
-        summary: 'VeritX Vision recopila la información que nos envíes en este formulario únicamente para responder tu solicitud y agendar una demo.',
+        summary: 'Veritx Vision recopila la información que nos envíes en este formulario únicamente para responder tu solicitud y agendar una demo.',
         points: [
-          'Usamos tus datos únicamente para contactarte sobre VeritX Vision y dar seguimiento a tu solicitud.',
+          'Usamos tus datos únicamente para contactarte sobre Veritx Vision y dar seguimiento a tu solicitud.',
           'Nunca vendemos ni compartimos tu información con terceros con fines de marketing.',
           'Tus datos se almacenan de forma segura y se conservan solo el tiempo necesario para atender tu solicitud.',
           'Puedes solicitar acceso, corrección o eliminación de tus datos en cualquier momento escribiendo a hello@veritxvision.com.',
@@ -1069,7 +1069,7 @@ export const translations = {
         companyPlaceholder: 'Tu fábrica o empresa',
         email: 'Correo de trabajo',
         emailPlaceholder: 'maria@empresa.com',
-        stage: '¿Dónde usarías VeritX Vision?',
+        stage: '¿Dónde usarías Veritx Vision?',
         stagePlaceholder: 'Selecciona una etapa',
         stageOptions: [
           {
@@ -1149,7 +1149,7 @@ export const translations = {
       login: {
         eyebrow: 'Portal de clientes',
         title: 'Inicia sesión en tu cuenta',
-        sub: 'Accede a tus suscripciones, facturación y soporte de VeritX Vision.',
+        sub: 'Accede a tus suscripciones, facturación y soporte de Veritx Vision.',
         identifier: 'Correo electrónico o nombre de usuario',
         identifierPlaceholder: 'maria@empresa.com',
         password: 'Contraseña',
@@ -1171,7 +1171,7 @@ export const translations = {
       register: {
         eyebrow: 'Portal de clientes',
         title: 'Crea tu cuenta',
-        sub: 'Regístrate para gestionar tus suscripciones y solicitudes de soporte de VeritX Vision.',
+        sub: 'Regístrate para gestionar tus suscripciones y solicitudes de soporte de Veritx Vision.',
         firstName: 'Nombre(s)',
         lastName: 'Apellidos',
         email: 'Correo electrónico',
@@ -1306,7 +1306,7 @@ export const translations = {
         { href: '#vision-a', label: 'Vision A' },
         { href: '#how-it-works', label: 'Fonctionnement' },
         { href: '#use-cases', label: "Cas d'usage" },
-        { href: '#comparison', label: 'Pourquoi VeritX' },
+        { href: '#comparison', label: 'Pourquoi Veritx Vision' },
         { href: '#specs', label: 'Spécifications' },
       ],
       calculator: 'Calculer les économies',
@@ -1319,7 +1319,7 @@ export const translations = {
     calculatorPage: {
       eyebrow: 'Outil ROI',
       title: "Calculateur d'économies",
-      intro: "Découvrez combien VeritX Vision pourrait vous faire économiser sur votre ligne. Voici les trois sources d'économies mesurables que les ingénieurs qualité utilisent pour justifier l'investissement — ajustez les chiffres ci-dessous selon votre propre ligne ; les valeurs par défaut sont des exemples illustratifs.",
+      intro: "Découvrez combien Veritx Vision pourrait vous faire économiser sur votre ligne. Voici les trois sources d'économies mesurables que les ingénieurs qualité utilisent pour justifier l'investissement — ajustez les chiffres ci-dessous selon votre propre ligne ; les valeurs par défaut sont des exemples illustratifs.",
       resultLabel: 'Économies annuelles',
       formulaLabel: 'Voir la formule',
       currencyLabel: 'Devise',
@@ -1461,7 +1461,7 @@ export const translations = {
       eyebrow: "Inspection textile pilotée par l'IA",
       titleStart: 'Détectez chaque défaut textile. ',
       titleAccent: "Réduisez de moitié vos coûts d'inspection.",
-      lead: "VeritX Vision utilise la vision par ordinateur et l'apprentissage automatique en temps réel pour détecter les défauts du tissu sur la ligne de production — un contrôle qualité de niveau industriel à une fraction du coût des systèmes d'inspection traditionnels.",
+      lead: "Veritx Vision utilise la vision par ordinateur et l'apprentissage automatique en temps réel pour détecter les défauts du tissu sur la ligne de production — un contrôle qualité de niveau industriel à une fraction du coût des systèmes d'inspection traditionnels.",
       ctaPrimary: 'Demander un contact',
       ctaSecondary: 'Voir comment ça fonctionne',
       stats: [
@@ -1497,7 +1497,7 @@ export const translations = {
           body: "Fonctionne avec différents types de tissus, largeurs et vitesses de ligne. Commencez avec une seule unité en inspection finale ou étendez-la à toute la ligne — dans le cloud ou sur site.",
         },
       ],
-      videoTitle: 'Vidéo VeritX Vision',
+      videoTitle: 'Vidéo Veritx Vision',
     },
     howItWorks: {
       eyebrow: 'Fonctionnement',
@@ -1527,7 +1527,7 @@ export const translations = {
       ],
       integration: {
         title: 'Actions définies par le client en cas de défauts sévères',
-        body: "Vision A peut communiquer directement avec le système de contrôle de votre ligne pour réagir automatiquement lorsqu'un défaut dépasse un seuil de sévérité que vous définissez. Vous définissez les règles et les actions — VeritX Vision les exécute en temps réel.",
+        body: "Vision A peut communiquer directement avec le système de contrôle de votre ligne pour réagir automatiquement lorsqu'un défaut dépasse un seuil de sévérité que vous définissez. Vous définissez les règles et les actions — Veritx Vision les exécute en temps réel.",
         examples: [
           { icon: 'pause', rule: 'Défaut sévère détecté 5 fois ou plus sur 100 m', action: 'arrêter la ligne' },
           { icon: 'tag', rule: 'Défaut sévère détecté', action: "déclencher l'unité d'étiquetage pour marquer le défaut" },
@@ -1535,7 +1535,7 @@ export const translations = {
       },
     },
     useCases: {
-      eyebrow: 'Où VeritX s\'intègre',
+      eyebrow: 'Où Veritx Vision s\'intègre',
       title: 'Une couverture sur toute votre ligne de tissu',
       sub: "Déployez à une étape ou sur l'ensemble du flux de production — le système s'adapte à votre configuration.",
       cards: [
@@ -1557,9 +1557,9 @@ export const translations = {
       ],
     },
     comparison: {
-      eyebrow: 'Pourquoi VeritX Vision',
+      eyebrow: 'Pourquoi Veritx Vision',
       title: 'Précision, flexibilité et valeur — intégrées à chaque unité',
-      sub: "VeritX Vision combine une détection IA de niveau industriel avec un modèle de tarification et de déploiement conçu pour les usines de toutes tailles.",
+      sub: "Veritx Vision combine une détection IA de niveau industriel avec un modèle de tarification et de déploiement conçu pour les usines de toutes tailles.",
       cards: [
         {
           icon: 'target',
@@ -1579,7 +1579,7 @@ export const translations = {
         {
           icon: 'cloud',
           title: 'Cloud ou sur site',
-          body: 'Déployez VeritX Vision dans le cloud, sur site, ou en configuration hybride — votre infrastructure, vos règles.',
+          body: 'Déployez Veritx Vision dans le cloud, sur site, ou en configuration hybride — votre infrastructure, vos règles.',
         },
       ],
     },
@@ -1597,7 +1597,7 @@ export const translations = {
     about: {
       eyebrow: 'À propos',
       title: 'Ingénierie mexicaine, conçue pour les fabricants textiles du monde entier',
-      body: "VeritX Vision est né à Tlaxcala, au Mexique, porté par une équipe forte de plusieurs années d'expérience concrète dans l'industrie textile, avec un objectif simple : rendre le contrôle qualité piloté par l'IA accessible aux usines textiles de toutes tailles — pas seulement aux plus grands fabricants. Nous combinons vision par ordinateur, apprentissage automatique et matériel conçu pour s'intégrer à de vraies lignes de production, afin que le contrôle qualité cesse d'être un luxe réservé à quelques-uns.",
+      body: "Veritx Vision est né à Tlaxcala, au Mexique, porté par une équipe forte de plusieurs années d'expérience concrète dans l'industrie textile, avec un objectif simple : rendre le contrôle qualité piloté par l'IA accessible aux usines textiles de toutes tailles — pas seulement aux plus grands fabricants. Nous combinons vision par ordinateur, apprentissage automatique et matériel conçu pour s'intégrer à de vraies lignes de production, afin que le contrôle qualité cesse d'être un luxe réservé à quelques-uns.",
       facts: [
         { icon: 'pin', label: 'Siège social', value: 'Tlaxcala, Mexique' },
         { icon: 'globe', label: 'Qui nous servons', value: "Mexique, Amérique latine et au-delà" },
@@ -1617,11 +1617,11 @@ export const translations = {
       eyebrow: 'Mentions légales',
       title: 'Politique de confidentialité',
       updated: 'Dernière mise à jour : août 2026',
-      intro: "Chez VeritX Vision, nous prenons au sérieux la confidentialité de vos données. Cet avis explique quelles informations nous recueillons via ce site, comment nous les utilisons et quels droits vous avez à leur égard.",
+      intro: "Chez Veritx Vision, nous prenons au sérieux la confidentialité de vos données. Cet avis explique quelles informations nous recueillons via ce site, comment nous les utilisons et quels droits vous avez à leur égard.",
       sections: [
         {
           heading: 'Qui sommes-nous',
-          body: "VeritX Vision est une entreprise basée à Tlaxcala, au Mexique, spécialisée dans l'inspection textile pilotée par l'IA. Pour toute question sur cet avis ou sur vos données, écrivez-nous à hello@veritxvision.com.",
+          body: "Veritx Vision est une entreprise basée à Tlaxcala, au Mexique, spécialisée dans l'inspection textile pilotée par l'IA. Pour toute question sur cet avis ou sur vos données, écrivez-nous à hello@veritxvision.com.",
         },
         {
           heading: 'Informations que nous recueillons',
@@ -1638,7 +1638,7 @@ export const translations = {
             'Pour répondre à votre demande de contact et planifier une démo.',
             'Pour vous donner accès à votre compte et aux informations de votre abonnement, si vous vous inscrivez.',
             'Pour assurer le suivi de vos demandes de support technique.',
-            'Pour améliorer VeritX Vision et mieux comprendre les besoins des fabricants textiles comme vous.',
+            'Pour améliorer Veritx Vision et mieux comprendre les besoins des fabricants textiles comme vous.',
           ],
         },
         {
@@ -1677,8 +1677,8 @@ export const translations = {
     },
     contact: {
       eyebrow: 'Contactez-nous',
-      title: 'Prêt à voir VeritX Vision sur votre ligne ?',
-      body: "Parlez-nous de votre configuration de production et nous programmerons une démonstration personnalisée — en personne ou par vidéo — pour vous montrer comment VeritX Vision s'intègre à votre procédé.",
+      title: 'Prêt à voir Veritx Vision sur votre ligne ?',
+      body: "Parlez-nous de votre configuration de production et nous programmerons une démonstration personnalisée — en personne ou par vidéo — pour vous montrer comment Veritx Vision s'intègre à votre procédé.",
       emailLabel: 'Écrivez-nous',
       email: 'hello@veritxvision.com',
       locationLabel: 'Basés à',
@@ -1702,9 +1702,9 @@ export const translations = {
       },
       privacy: {
         title: 'Comment nous utilisons vos informations',
-        summary: "VeritX Vision recueille les informations que vous soumettez ici uniquement pour répondre à votre demande et planifier une démo.",
+        summary: "Veritx Vision recueille les informations que vous soumettez ici uniquement pour répondre à votre demande et planifier une démo.",
         points: [
-          'Nous utilisons vos données uniquement pour vous contacter au sujet de VeritX Vision et assurer le suivi de votre demande.',
+          'Nous utilisons vos données uniquement pour vous contacter au sujet de Veritx Vision et assurer le suivi de votre demande.',
           'Nous ne vendons ni ne partageons jamais vos informations avec des tiers à des fins marketing.',
           'Vos données sont stockées de manière sécurisée et conservées uniquement le temps nécessaire pour traiter votre demande.',
           'Vous pouvez demander l\'accès, la correction ou la suppression de vos données à tout moment en écrivant à hello@veritxvision.com.',
@@ -1719,7 +1719,7 @@ export const translations = {
         companyPlaceholder: 'Votre usine ou entreprise',
         email: 'E-mail professionnel',
         emailPlaceholder: 'jeanne@entreprise.com',
-        stage: 'Où utiliseriez-vous VeritX Vision ?',
+        stage: 'Où utiliseriez-vous Veritx Vision ?',
         stagePlaceholder: 'Sélectionnez une étape',
         stageOptions: [
           {
@@ -1798,7 +1798,7 @@ export const translations = {
       login: {
         eyebrow: 'Portail client',
         title: 'Connectez-vous à votre compte',
-        sub: 'Accédez à vos abonnements, à la facturation et au support VeritX Vision.',
+        sub: 'Accédez à vos abonnements, à la facturation et au support Veritx Vision.',
         identifier: "E-mail ou nom d'utilisateur",
         identifierPlaceholder: 'jeanne@entreprise.com',
         password: 'Mot de passe',
@@ -1820,7 +1820,7 @@ export const translations = {
       register: {
         eyebrow: 'Portail client',
         title: 'Créez votre compte',
-        sub: 'Inscrivez-vous pour gérer vos abonnements et demandes de support VeritX Vision.',
+        sub: 'Inscrivez-vous pour gérer vos abonnements et demandes de support Veritx Vision.',
         firstName: 'Prénom(s)',
         lastName: 'Nom(s) de famille',
         email: 'E-mail',

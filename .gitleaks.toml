@@ -1,0 +1,7 @@
+# Secret scan configuration (CI: gitleaks). The default rules stay on; only one file is allowed.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "SHA-256 file hashes of the vendored design-system manifest look like API keys but are public checksums (spec 001)"
+paths = ['''vx-design/MANIFEST\.json''']

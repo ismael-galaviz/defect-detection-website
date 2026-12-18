@@ -1,0 +1,80 @@
+/*
+ * Design values (contract: specs/009-design-system/contracts/design-values.md).
+ * Colours use light-dark() so each has its light and dark value on one line; the
+ * theme follows the system. [data-theme] forces one: the reference page, and a view with a recorded exception (the phone app is dark only).
+ */
+:root {
+  color-scheme: light dark;
+
+  /* colour */
+  --vx-color-bg: light-dark(#f7f8fa, #0f1216);
+  --vx-color-surface: light-dark(#ffffff, #181c22);
+  --vx-color-text: light-dark(#14181f, #e8ebef);
+  --vx-color-text-muted: light-dark(#4b5563, #a3acb9);
+  --vx-color-border: light-dark(#8a93a1, #6b7684);
+  --vx-color-hairline: light-dark(#d7dce3, #2c333c);
+  /* The accent is defined here and only here; its fill and the focus ring follow it. */
+  --vx-color-accent: light-dark(#4338ca, #a5b4fc);
+  --vx-color-accent-fill: var(--vx-color-accent);
+  --vx-color-on-accent: light-dark(#ffffff, #0f1216);
+  --vx-color-focus: var(--vx-color-accent);
+  --vx-color-shadow: light-dark(rgb(20 24 31 / 0.08), transparent);
+  --vx-color-ok-fg: light-dark(#166534, #86efac);
+  --vx-color-ok-bg: light-dark(#dcfce7, #14301f);
+  --vx-color-warning-fg: light-dark(#854d0e, #fcd34d);
+  --vx-color-warning-bg: light-dark(#fef3c7, #3a2c0a);
+  --vx-color-error-fg: light-dark(#991b1b, #fca5a5);
+  --vx-color-error-bg: light-dark(#fee2e2, #3f1515);
+  --vx-color-info-fg: light-dark(#155e75, #67e8f9);
+  --vx-color-info-bg: light-dark(#cffafe, #0c3440);
+
+  /* type */
+  --vx-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --vx-font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+  --vx-size-xs: 0.75rem;
+  --vx-size-sm: 0.875rem;
+  --vx-size-md: 1rem;
+  --vx-size-lg: 1.25rem;
+  --vx-size-xl: 1.5rem;
+  --vx-size-2xl: 2rem;
+  --vx-weight-regular: 400;
+  --vx-weight-medium: 500;
+  --vx-weight-strong: 600;
+  --vx-leading-body: 1.5;
+  --vx-leading-heading: 1.25;
+
+  /* space (4 px steps) */
+  --vx-space-1: 0.25rem;
+  --vx-space-2: 0.5rem;
+  --vx-space-3: 0.75rem;
+  --vx-space-4: 1rem;
+  --vx-space-5: 1.5rem;
+  --vx-space-6: 2rem;
+  --vx-space-7: 3rem;
+
+  /* shape */
+  --vx-radius-control: 0.5rem;
+  --vx-radius-panel: 0.75rem;
+  --vx-border-width: 1px;
+  --vx-elevation-panel: 0 1px 3px var(--vx-color-shadow);
+
+  /* motion */
+  --vx-motion-fast: 120ms;
+  --vx-motion-base: 200ms;
+  --vx-motion-spin: 800ms;
+
+  /* target sizes */
+  --vx-target-min: 24px;
+  /* control scale (spec 024): small 32, default 36, touch hit area 44 */
+  --vx-control-sm: 32px;
+  --vx-control-md: 36px;
+  --vx-target-touch: 44px;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}

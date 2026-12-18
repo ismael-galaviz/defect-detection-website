@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useLanguage } from './i18n.jsx'
 import { Icon } from './icons.jsx'
 import { login, IS_DUMMY_LOGIN_ENABLED } from './auth.js'
+import { Button, IconButton } from '@design/components'
 
 export default function LoginPage() {
   const { t } = useLanguage()
@@ -32,7 +33,7 @@ export default function LoginPage() {
   }
 
   return (
-    <main>
+    <div>
       <section className="demo-hero">
         <div className="container">
           <span className="eyebrow">{a.login.eyebrow}</span>
@@ -49,16 +50,14 @@ export default function LoginPage() {
                 <strong>{a.dummy.bannerTitle}</strong>
               </div>
               <p>{a.dummy.bannerBody}</p>
-              <button type="button" className="btn btn-outline" onClick={fillDummy}>
-                {a.dummy.fillButton}
-              </button>
+              <Button onClick={fillDummy}>{a.dummy.fillButton}</Button>
             </div>
           )}
 
           <form className="lead-form auth-card" onSubmit={handleSubmit}>
             <div className="form-row">
-              <label htmlFor="identifier">{a.login.identifier}</label>
-              <input
+              <label className="vx-field__label" htmlFor="identifier">{a.login.identifier}</label>
+              <input className="vx-field__control"
                 id="identifier"
                 type="text"
                 value={identifier}
@@ -69,9 +68,9 @@ export default function LoginPage() {
               />
             </div>
             <div className="form-row">
-              <label htmlFor="password">{a.login.password}</label>
+              <label className="vx-field__label" htmlFor="password">{a.login.password}</label>
               <div className="password-field">
-                <input
+                <input className="vx-field__control"
                   id="password"
                   type={showPassword ? 'text' : 'password'}
                   value={password}
@@ -80,14 +79,7 @@ export default function LoginPage() {
                   autoComplete="current-password"
                   required
                 />
-                <button
-                  type="button"
-                  className="password-toggle"
-                  onClick={() => setShowPassword((s) => !s)}
-                  aria-label={showPassword ? a.login.hidePassword : a.login.showPassword}
-                >
-                  <Icon name={showPassword ? 'eyeOff' : 'eye'} size={18} />
-                </button>
+                <IconButton label={showPassword ? a.login.hidePassword : a.login.showPassword} onClick={() => setShowPassword((s) => !s)}><Icon name={showPassword ? 'eyeOff' : 'eye'} size={18} /></IconButton>
               </div>
             </div>
 
@@ -95,9 +87,7 @@ export default function LoginPage() {
               <p className="field-error">{a.login.errors[error] || a.login.errors.invalid_credentials}</p>
             )}
 
-            <button type="submit" className="btn btn-dark" style={{ width: '100%' }} disabled={submitting}>
-              {submitting ? a.login.submitting : a.login.submit}
-            </button>
+            <Button variant="primary" type="submit" loading={submitting}>{submitting ? a.login.submitting : a.login.submit}</Button>
 
             <div className="auth-links">
               <a href="#/forgot-password">{a.login.forgotPassword}</a>
@@ -109,6 +99,6 @@ export default function LoginPage() {
           </form>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

@@ -5,7 +5,7 @@ import MexicoMap from './MexicoMap.jsx'
 export default function AboutPage() {
   const { t } = useLanguage()
   return (
-    <main>
+    <div>
       <section className="demo-hero">
         <div className="container">
           <span className="eyebrow">{t.about.eyebrow}</span>
@@ -15,7 +15,7 @@ export default function AboutPage() {
 
       <section className="demo-section">
         <div className="container about-grid">
-          <p className="section-sub" style={{ marginBottom: 0 }}>{t.about.body}</p>
+          <p className="section-sub flush">{t.about.body}</p>
           <div className="about-facts">
             {t.about.facts.map((f) => (
               <div className="info-row" key={f.label}>
@@ -51,6 +51,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

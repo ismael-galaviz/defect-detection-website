@@ -12,6 +12,7 @@ import ForgotPasswordPage from './ForgotPasswordPage.jsx'
 import RecoverUsernamePage from './RecoverUsernamePage.jsx'
 import VisionHomePage from './VisionHomePage.jsx'
 import PrivacyPolicyPage from './PrivacyPolicyPage.jsx'
+import { Banner, Button, IconButton, SkipLink } from '@design/components'
 
 const SATELLITE_ROUTES = [
   'demo', 'calculator', 'about', 'privacy',
@@ -42,7 +43,7 @@ function LangSwitch() {
   const { lang, setLang } = useLanguage()
   return (
     <select
-      className="lang-switch"
+      className="vx-field__control lang-switch"
       value={lang}
       onChange={(e) => setLang(e.target.value)}
       aria-label="Language / Idioma"
@@ -57,16 +58,15 @@ function LangSwitch() {
 function NavDropdown({ label, items, isOpen, onToggle, onNavigate }) {
   return (
     <div className="nav-dropdown">
-      <button
-        type="button"
-        className="nav-dropdown-trigger"
+      <Button
+        variant="quiet"
         aria-haspopup="true"
         aria-expanded={isOpen}
         onClick={onToggle}
       >
         {label}
         <span className={`chev${isOpen ? ' open' : ''}`}><Icon name="chevronDown" size={14} /></span>
-      </button>
+      </Button>
       {isOpen && (
         <div className="nav-dropdown-panel">
           {items.map((i) => (
@@ -82,15 +82,14 @@ function MobileAccordion({ label, items, onNavigate }) {
   const [open, setOpen] = useState(false)
   return (
     <div className="mobile-accordion">
-      <button
-        type="button"
-        className="mobile-accordion-trigger"
+      <Button
+        variant="quiet"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
       >
         {label}
         <span className={`chev${open ? ' open' : ''}`}><Icon name="chevronDown" size={16} /></span>
-      </button>
+      </Button>
       {open && (
         <div className="mobile-accordion-panel">
           {items.map((i) => (
@@ -168,21 +167,19 @@ function Header() {
           <LangSwitch />
           {session ? (
             <div className="account-menu" ref={accountRef}>
-              <button
-                type="button"
-                className="nav-account-link"
+              <IconButton
+                label={accountLabel}
                 aria-haspopup="true"
                 aria-expanded={openDropdown === 'account'}
-                aria-label={accountLabel}
                 title={accountLabel}
                 onClick={() => toggleDropdown('account')}
               >
                 <Icon name="user" size={18} />
-              </button>
+              </IconButton>
               {openDropdown === 'account' && (
                 <div className="nav-dropdown-panel account-menu-panel">
                   <a href="#/vision-home" onClick={() => setOpenDropdown(null)}>{t.auth.navAccount}</a>
-                  <button type="button" onClick={handleLogout}>{t.auth.visionHome.logout}</button>
+                  <Button variant="quiet" onClick={handleLogout}>{t.auth.visionHome.logout}</Button>
                 </div>
               )}
             </div>
@@ -191,15 +188,11 @@ function Header() {
               <Icon name="user" size={18} />
             </a>
           )}
-          <button
-            type="button"
-            className="mobile-toggle"
-            aria-label="Menu"
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((o) => !o)}
-          >
-            {menuOpen ? '✕' : '☰'}
-          </button>
+          <span className="mobile-toggle">
+            <IconButton label={t.ui.menu} aria-expanded={menuOpen} onClick={() => setMenuOpen((o) => !o)}>
+              {menuOpen ? '✕' : '☰'}
+            </IconButton>
+          </span>
         </div>
       </div>
       {menuOpen && (
@@ -395,7 +388,7 @@ function Specs() {
   return (
     <section id="specs" className="specs-section">
       <div className="container">
-        <span className="eyebrow" style={{ background: 'rgba(0,212,255,0.15)' }}>{t.specs.eyebrow}</span>
+        <span className="eyebrow">{t.specs.eyebrow}</span>
         <h2 className="section-title">{t.specs.title}</h2>
         <p className="section-sub">{t.specs.sub}</p>
         <div className="specs-grid">
@@ -433,6 +426,7 @@ function formatSlotTime(hhmm, lang) {
 }
 
 function AppointmentPicker({ a, lang, selectedDate, selectedTime, onSelectDate, onSelectTime }) {
+  const { t } = useLanguage()
   const today = useMemo(() => new Date(), [])
   const [viewMonth, setViewMonth] = useState(() => new Date(today.getFullYear(), today.getMonth(), 1))
 
@@ -468,18 +462,16 @@ function AppointmentPicker({ a, lang, selectedDate, selectedTime, onSelectDate, 
 
       <div className="appt-cal">
         <div className="appt-cal-nav">
-          <button
-            type="button"
+          <IconButton
+            label={t.ui.prevMonth}
             disabled={isCurrentMonth}
             onClick={() => setViewMonth((m) => new Date(m.getFullYear(), m.getMonth() - 1, 1))}
-            aria-label="Previous month"
-          >‹</button>
+          >‹</IconButton>
           <span>{monthLabel}</span>
-          <button
-            type="button"
+          <IconButton
+            label={t.ui.nextMonth}
             onClick={() => setViewMonth((m) => new Date(m.getFullYear(), m.getMonth() + 1, 1))}
-            aria-label="Next month"
-          >›</button>
+          >›</IconButton>
         </div>
         <div className="appt-cal-weekdays">
           {weekdayLabels.map((w, i) => <span key={i}>{w}</span>)}
@@ -491,15 +483,16 @@ function AppointmentPicker({ a, lang, selectedDate, selectedTime, onSelectDate, 
             const selected = selectedDate && isSameDay(d, selectedDate)
             const isToday = isSameDay(d, today)
             return (
-              <button
-                type="button"
+              <Button
                 key={i}
-                className={`appt-day${selected ? ' selected' : ''}${isToday ? ' today' : ''}`}
+                size="sm"
+                variant={selected ? 'primary' : isToday ? 'secondary' : 'quiet'}
+                aria-pressed={Boolean(selected)}
                 disabled={disabled}
                 onClick={() => onSelectDate(d)}
               >
                 {d.getDate()}
-              </button>
+              </Button>
             )
           })}
         </div>
@@ -510,14 +503,15 @@ function AppointmentPicker({ a, lang, selectedDate, selectedTime, onSelectDate, 
           <p className="appt-times-label">{a.selectTime}</p>
           <div className="appt-times-grid">
             {APPT_TIME_SLOTS.map((slot) => (
-              <button
-                type="button"
+              <Button
                 key={slot}
-                className={`appt-time${selectedTime === slot ? ' selected' : ''}`}
+                size="sm"
+                variant={selectedTime === slot ? 'primary' : 'secondary'}
+                aria-pressed={selectedTime === slot}
                 onClick={() => onSelectTime(slot)}
               >
                 {formatSlotTime(slot, lang)}
-              </button>
+              </Button>
             ))}
           </div>
         </div>
@@ -598,40 +592,40 @@ function Contact() {
         ) : (
           <form className="lead-form" onSubmit={handleSubmit}>
             <div className="mode-toggle" role="group">
-              <button
-                type="button"
-                className={mode === 'message' ? 'active' : ''}
+              <Button
+                variant={mode === 'message' ? 'primary' : 'secondary'}
+                aria-pressed={mode === 'message'}
                 onClick={() => setMode('message')}
               >
                 {a.modeMessage}
-              </button>
-              <button
-                type="button"
-                className={mode === 'schedule' ? 'active' : ''}
+              </Button>
+              <Button
+                variant={mode === 'schedule' ? 'primary' : 'secondary'}
+                aria-pressed={mode === 'schedule'}
                 onClick={() => setMode('schedule')}
               >
                 {a.modeSchedule}
-              </button>
+              </Button>
             </div>
 
             <div className="form-two">
               <div className="form-row">
-                <label htmlFor="name">{f.name}</label>
-                <input id="name" type="text" placeholder={f.namePlaceholder} required />
+                <label className="vx-field__label" htmlFor="name">{f.name}</label>
+                <input className="vx-field__control" id="name" type="text" placeholder={f.namePlaceholder} required />
               </div>
               <div className="form-row">
-                <label htmlFor="company">{f.company}</label>
-                <input id="company" type="text" placeholder={f.companyPlaceholder} required />
+                <label className="vx-field__label" htmlFor="company">{f.company}</label>
+                <input className="vx-field__control" id="company" type="text" placeholder={f.companyPlaceholder} required />
               </div>
             </div>
             <div className="form-two">
               <div className="form-row">
-                <label htmlFor="email">{f.email}</label>
-                <input id="email" type="email" placeholder={f.emailPlaceholder} required />
+                <label className="vx-field__label" htmlFor="email">{f.email}</label>
+                <input className="vx-field__control" id="email" type="email" placeholder={f.emailPlaceholder} required />
               </div>
               <div className="form-row">
-                <label htmlFor="country">{f.country}</label>
-                <select id="country" defaultValue="">
+                <label className="vx-field__label" htmlFor="country">{f.country}</label>
+                <select className="vx-field__control" id="country" defaultValue="">
                   <option value="" disabled>{f.countryPlaceholder}</option>
                   {f.countries.map((g) => (
                     g.group ? (
@@ -646,8 +640,8 @@ function Contact() {
               </div>
             </div>
             <div className="form-row">
-              <label htmlFor="stage">{f.stage}</label>
-              <select id="stage" value={stage} onChange={(e) => setStage(e.target.value)}>
+              <label className="vx-field__label" htmlFor="stage">{f.stage}</label>
+              <select className="vx-field__control" id="stage" value={stage} onChange={(e) => setStage(e.target.value)}>
                 <option value="" disabled>{f.stagePlaceholder}</option>
                 {f.stageOptions.map((o) => (
                   <option key={o.label} value={o.label}>{o.label}</option>
@@ -675,8 +669,8 @@ function Contact() {
 
             {mode === 'schedule' && (
               <div className="form-row">
-                <label htmlFor="videoTool">{a.videoTool}</label>
-                <select id="videoTool" value={videoTool} onChange={(e) => setVideoTool(e.target.value)}>
+                <label className="vx-field__label" htmlFor="videoTool">{a.videoTool}</label>
+                <select className="vx-field__control" id="videoTool" value={videoTool} onChange={(e) => setVideoTool(e.target.value)}>
                   <option value="" disabled>{a.videoToolPlaceholder}</option>
                   {a.videoToolOptions.map((o) => (
                     <option key={o} value={o}>{o}</option>
@@ -686,8 +680,8 @@ function Contact() {
             )}
 
             <div className="form-row">
-              <label htmlFor="message">{f.message}</label>
-              <textarea id="message" rows="4" placeholder={f.messagePlaceholder} />
+              <label className="vx-field__label" htmlFor="message">{f.message}</label>
+              <textarea className="vx-field__control" id="message" rows="4" placeholder={f.messagePlaceholder} />
             </div>
 
             <details className="privacy-details">
@@ -708,9 +702,7 @@ function Contact() {
               <span>{t.contact.privacy.consentLabel}</span>
             </label>
 
-            <button type="submit" className="btn btn-dark" style={{ width: '100%' }}>
-              {f.submit}
-            </button>
+            <Button variant="primary" type="submit">{f.submit}</Button>
           </form>
         )}
       </div>
@@ -776,6 +768,7 @@ function Footer() {
 
 function Site() {
   const route = useRoute()
+  const { t } = useLanguage()
 
   useEffect(() => {
     if (SATELLITE_ROUTES.includes(route)) {
@@ -788,9 +781,20 @@ function Site() {
     }
   }, [route])
 
+  // The skip link's target is `#contenido`, but the site routes by hash: move the focus without touching the hash.
+  function skipToContent(e) {
+    if (!e.target.closest?.('.vx-skip-link')) return
+    e.preventDefault()
+    const main = document.getElementById('contenido')
+    main.tabIndex = -1
+    main.focus()
+  }
+
   return (
-    <>
+    <div onClick={skipToContent}>
+      <SkipLink label={t.ui.skipLink} />
       <Header />
+      <main id="contenido">
       {route === 'demo' && <DemoPage />}
       {route === 'calculator' && <CalculatorPage />}
       {route === 'about' && <AboutPage />}
@@ -812,8 +816,9 @@ function Site() {
           <Contact />
         </>
       )}
+      </main>
       <Footer />
-    </>
+    </div>
   )
 }
 

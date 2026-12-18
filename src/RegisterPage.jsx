@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useLanguage } from './i18n.jsx'
 import { Icon } from './icons.jsx'
 import { registerUser, isValidEmail, isValidUsername, isPasswordCommon } from './auth.js'
+import { Button, IconButton } from '@design/components'
 
 export default function RegisterPage() {
   const { t } = useLanguage()
@@ -55,7 +56,7 @@ export default function RegisterPage() {
 
   if (result) {
     return (
-      <main>
+      <div>
         <section className="demo-hero">
           <div className="container">
             <span className="eyebrow">{a.register.eyebrow}</span>
@@ -84,12 +85,12 @@ export default function RegisterPage() {
             </p>
           </div>
         </section>
-      </main>
+      </div>
     )
   }
 
   return (
-    <main>
+    <div>
       <section className="demo-hero">
         <div className="container">
           <span className="eyebrow">{a.register.eyebrow}</span>
@@ -102,18 +103,18 @@ export default function RegisterPage() {
           <form className="lead-form auth-card" onSubmit={handleSubmit} noValidate>
             <div className="form-two">
               <div className="form-row">
-                <label htmlFor="firstName">{a.register.firstName}</label>
-                <input id="firstName" type="text" value={firstName} onChange={(e) => setFirstName(e.target.value)} required />
+                <label className="vx-field__label" htmlFor="firstName">{a.register.firstName}</label>
+                <input className="vx-field__control" id="firstName" type="text" value={firstName} onChange={(e) => setFirstName(e.target.value)} required />
               </div>
               <div className="form-row">
-                <label htmlFor="lastName">{a.register.lastName}</label>
-                <input id="lastName" type="text" value={lastName} onChange={(e) => setLastName(e.target.value)} required />
+                <label className="vx-field__label" htmlFor="lastName">{a.register.lastName}</label>
+                <input className="vx-field__control" id="lastName" type="text" value={lastName} onChange={(e) => setLastName(e.target.value)} required />
               </div>
             </div>
 
             <div className="form-row">
-              <label htmlFor="email">{a.register.email}</label>
-              <input
+              <label className="vx-field__label" htmlFor="email">{a.register.email}</label>
+              <input className="vx-field__control"
                 id="email"
                 type="email"
                 value={email}
@@ -125,8 +126,8 @@ export default function RegisterPage() {
             </div>
 
             <div className="form-row">
-              <label htmlFor="username">{a.register.username}</label>
-              <input
+              <label className="vx-field__label" htmlFor="username">{a.register.username}</label>
+              <input className="vx-field__control"
                 id="username"
                 type="text"
                 value={username}
@@ -142,9 +143,9 @@ export default function RegisterPage() {
             </div>
 
             <div className="form-row">
-              <label htmlFor="password">{a.register.password}</label>
+              <label className="vx-field__label" htmlFor="password">{a.register.password}</label>
               <div className="password-field">
-                <input
+                <input className="vx-field__control"
                   id="password"
                   type={showPassword ? 'text' : 'password'}
                   value={password}
@@ -152,14 +153,7 @@ export default function RegisterPage() {
                   autoComplete="new-password"
                   required
                 />
-                <button
-                  type="button"
-                  className="password-toggle"
-                  onClick={() => setShowPassword((s) => !s)}
-                  aria-label={showPassword ? a.login.hidePassword : a.login.showPassword}
-                >
-                  <Icon name={showPassword ? 'eyeOff' : 'eye'} size={18} />
-                </button>
+                <IconButton label={showPassword ? a.login.hidePassword : a.login.showPassword} onClick={() => setShowPassword((s) => !s)}><Icon name={showPassword ? 'eyeOff' : 'eye'} size={18} /></IconButton>
               </div>
               {errors.password ? (
                 <p className="field-error">{errors.password}</p>
@@ -169,8 +163,8 @@ export default function RegisterPage() {
             </div>
 
             <div className="form-row">
-              <label htmlFor="confirmPassword">{a.register.confirmPassword}</label>
-              <input
+              <label className="vx-field__label" htmlFor="confirmPassword">{a.register.confirmPassword}</label>
+              <input className="vx-field__control"
                 id="confirmPassword"
                 type={showPassword ? 'text' : 'password'}
                 value={confirmPassword}
@@ -183,9 +177,7 @@ export default function RegisterPage() {
 
             {errors.form && <p className="field-error">{errors.form}</p>}
 
-            <button type="submit" className="btn btn-dark" style={{ width: '100%' }} disabled={submitting}>
-              {submitting ? a.register.submitting : a.register.submit}
-            </button>
+            <Button variant="primary" type="submit" loading={submitting}>{submitting ? a.register.submitting : a.register.submit}</Button>
 
             <p className="auth-switch">
               {a.register.haveAccount} <a href="#/login">{a.register.logIn}</a>
@@ -193,6 +185,6 @@ export default function RegisterPage() {
           </form>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

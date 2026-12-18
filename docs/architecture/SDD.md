@@ -1364,6 +1364,7 @@ casually reverse them without the user re-confirming — re-litigating them wast
     invent one.
 
 ---
+27. **Design system (spec 001, ADR 002).** The look, sizes, controls and type scale come from the vendored Veritx design system in `vx-design/` (never edited; light and dark follow the system). Buttons, banners, badges and empty states are shared components; no hand-written colours, sizes, inline styles or `<button>`s (`npm run check` fails). Labels of shared components are in `translations.js` under `ui`.
 
 ## 11. Known gaps / intentionally unfinished
 

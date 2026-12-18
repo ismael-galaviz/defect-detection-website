@@ -16,7 +16,7 @@ its format; delete entries whose *Remove when* holds. A `SessionStart` hook flag
 - Read `docs/architecture/SDD.md` before changing content or behavior — §10 holds established
   decisions, §11 known gaps, §14 the portal.
 - Commands: install `npm install` · dev `npm run dev` · test `npm test` · build `npm run build` ·
-  lint: none.
+  design `npm run check` (conformance) and `npm run release:verify` (the vendored `vx-design/` copy is unedited) · lint: none.
 - Pending work lives in GitHub issues. Reference them in PRs (`Closes #N`).
 
 ## Workflow (Spec-Driven)
@@ -58,6 +58,7 @@ Every document lives in a `docs/` subfolder; every new one gets a row in `docs/R
 - Every route is a `#/...` hash fragment; don't add path-based routes (Vercel has no rewrites).
 - Anything "sent" (contact form, appointments, calculator results, portal emails) is simulated
   client-side. Never describe it as real.
+- Design system (spec 001, ADR 002): `vx-design/` is a vendored release; never edit it, copy the next release over it. Use `@design/components` for buttons, banners, badges; no `style=`, raw colours or hand-written `<button>` (`npm run check` fails); run-time values go through `cssVars`. Labels of shared components live in `translations.js` → `ui`, in three languages.
 - Don't fabricate URLs (LinkedIn, Vercel, etc.); ask the owner.
 
 ## Git & PRs

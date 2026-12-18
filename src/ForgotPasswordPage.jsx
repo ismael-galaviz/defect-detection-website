@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useLanguage } from './i18n.jsx'
 import { Icon } from './icons.jsx'
 import { requestPasswordReset, validateResetToken, resetPassword, isPasswordCommon } from './auth.js'
+import { Button, IconButton } from '@design/components'
 
 function getTokenFromHash() {
   const query = window.location.hash.split('?')[1] || ''
@@ -34,7 +35,7 @@ function RequestView() {
   }
 
   return (
-    <main>
+    <div>
       <section className="demo-hero">
         <div className="container">
           <span className="eyebrow">{a.eyebrow}</span>
@@ -62,8 +63,8 @@ function RequestView() {
           ) : (
             <form className="lead-form auth-card" onSubmit={handleSubmit}>
               <div className="form-row">
-                <label htmlFor="identifier">{a.identifier}</label>
-                <input
+                <label className="vx-field__label" htmlFor="identifier">{a.identifier}</label>
+                <input className="vx-field__control"
                   id="identifier"
                   type="text"
                   value={identifier}
@@ -72,15 +73,13 @@ function RequestView() {
                   required
                 />
               </div>
-              <button type="submit" className="btn btn-dark" style={{ width: '100%' }} disabled={submitting}>
-                {submitting ? a.submitting : a.submit}
-              </button>
+              <Button variant="primary" type="submit" loading={submitting}>{submitting ? a.submitting : a.submit}</Button>
               <p className="auth-switch"><a href="#/login">{a.backToLogin}</a></p>
             </form>
           )}
         </div>
       </section>
-    </main>
+    </div>
   )
 }
 
@@ -120,7 +119,7 @@ function ResetPasswordView({ token }) {
 
   if (!check.ok) {
     return (
-      <main>
+      <div>
         <section className="demo-hero">
           <div className="container">
             <span className="eyebrow">{t.auth.forgotPassword.eyebrow}</span>
@@ -133,13 +132,13 @@ function ResetPasswordView({ token }) {
             <p className="auth-switch"><a href="#/forgot-password">{a.requestNew}</a></p>
           </div>
         </section>
-      </main>
+      </div>
     )
   }
 
   if (done) {
     return (
-      <main>
+      <div>
         <section className="demo-hero">
           <div className="container">
             <span className="eyebrow">{t.auth.forgotPassword.eyebrow}</span>
@@ -152,12 +151,12 @@ function ResetPasswordView({ token }) {
             <p className="auth-switch"><a href="#/login">{a.goToLogin}</a></p>
           </div>
         </section>
-      </main>
+      </div>
     )
   }
 
   return (
-    <main>
+    <div>
       <section className="demo-hero">
         <div className="container">
           <span className="eyebrow">{t.auth.forgotPassword.eyebrow}</span>
@@ -168,9 +167,9 @@ function ResetPasswordView({ token }) {
         <div className="container auth-shell">
           <form className="lead-form auth-card" onSubmit={handleSubmit}>
             <div className="form-row">
-              <label htmlFor="newPassword">{a.newPassword}</label>
+              <label className="vx-field__label" htmlFor="newPassword">{a.newPassword}</label>
               <div className="password-field">
-                <input
+                <input className="vx-field__control"
                   id="newPassword"
                   type={showPassword ? 'text' : 'password'}
                   value={password}
@@ -178,19 +177,12 @@ function ResetPasswordView({ token }) {
                   autoComplete="new-password"
                   required
                 />
-                <button
-                  type="button"
-                  className="password-toggle"
-                  onClick={() => setShowPassword((s) => !s)}
-                  aria-label={showPassword ? t.auth.login.hidePassword : t.auth.login.showPassword}
-                >
-                  <Icon name={showPassword ? 'eyeOff' : 'eye'} size={18} />
-                </button>
+                <IconButton label={showPassword ? t.auth.login.hidePassword : t.auth.login.showPassword} onClick={() => setShowPassword((s) => !s)}><Icon name={showPassword ? 'eyeOff' : 'eye'} size={18} /></IconButton>
               </div>
             </div>
             <div className="form-row">
-              <label htmlFor="confirmPassword">{a.confirmPassword}</label>
-              <input
+              <label className="vx-field__label" htmlFor="confirmPassword">{a.confirmPassword}</label>
+              <input className="vx-field__control"
                 id="confirmPassword"
                 type={showPassword ? 'text' : 'password'}
                 value={confirmPassword}
@@ -200,12 +192,10 @@ function ResetPasswordView({ token }) {
               />
             </div>
             {error && <p className="field-error">{error}</p>}
-            <button type="submit" className="btn btn-dark" style={{ width: '100%' }} disabled={submitting}>
-              {submitting ? a.submitting : a.submit}
-            </button>
+            <Button variant="primary" type="submit" loading={submitting}>{submitting ? a.submitting : a.submit}</Button>
           </form>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

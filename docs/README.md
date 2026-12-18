@@ -13,6 +13,7 @@ lives in GitHub issues.
 | [`decisions/002-vercel-analytics.md`](decisions/002-vercel-analytics.md) | Vercel Web Analytics |
 | [`architecture/SDD.md`](architecture/SDD.md) | Full technical/design record of the site and portal |
 | [`architecture/*.drawio`](architecture/) | Architecture/container diagrams (draw.io) |
+| [`design/`](design/exceptions.md) | Recorded deviations from the design rules (`exceptions.md`), read by `npm run check` |
 | `deployment/` | Environments and every environment variable (none today) |
 | `runbooks/` | Operational procedures |
 | `audits/` | Audit reports, one folder per `YYYY-MM-DD` |

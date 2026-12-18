@@ -1,15 +1,11 @@
 import { useMemo, useState } from 'react'
+import { Button } from '@design/components'
 import { useLanguage } from './i18n.jsx'
+import { cssVars } from './cssVars.js'
 
-// Validated against the navy map surface (#10294a): all-pairs CVD ΔE ≥ 9.4,
-// normal-vision ΔE ≥ 20.9, contrast ≥ 3:1. "Other" is a neutral, not a slot.
-const DEFECT_COLORS = {
-  hole: '#3987e5',
-  stain: '#d95926',
-  weave: '#199e70',
-  other: '#94a3b8',
-}
-const DEFECT_TYPES = Object.keys(DEFECT_COLORS)
+// A defect type's colour is a design-system status value, set in index.css (.defect-hole, .defect-stain, ...), so it follows the theme.
+// "Other" is a neutral, not a slot.
+const DEFECT_TYPES = ['hole', 'stain', 'weave', 'other']
 
 const ROLL_LENGTH = 120 // meters
 const FABRIC_WIDTH = 160 // cm
@@ -94,10 +90,8 @@ function DefectMap({ defects, hovered, setHovered }) {
               width={size}
               height={size}
               rx={2}
-              fill={DEFECT_COLORS[d.type]}
-              stroke="#10294a"
               strokeWidth={2}
-              className={`map-defect${hovered?.id === d.id ? ' hovered' : ''}`}
+              className={`map-defect defect-${d.type}${hovered?.id === d.id ? ' hovered' : ''}`}
               onMouseEnter={() => setHovered(d)}
               onMouseLeave={() => setHovered(null)}
             />
@@ -107,10 +101,10 @@ function DefectMap({ defects, hovered, setHovered }) {
       {hovered && (
         <div
           className="map-tooltip"
-          style={{ left: `${(sx(hovered.x) / W) * 100}%`, top: `${(sy(hovered.y) / H) * 100}%` }}
+          ref={cssVars({ '--x': `${(sx(hovered.x) / W) * 100}%`, '--y': `${(sy(hovered.y) / H) * 100}%` })}
         >
           <div className="tip-title">
-            <i style={{ background: DEFECT_COLORS[hovered.type] }} />
+            <i className={`defect-${hovered.type}`} />
             {t.demo.types[hovered.type]}
           </div>
           <div>{t.demo.tooltip.position}: <strong>{hovered.x} m</strong></div>
@@ -135,20 +129,19 @@ export default function DemoPage() {
   }, [defects])
 
   return (
-    <main>
+    <div>
       <section className="demo-hero">
         <div className="container">
           <span className="eyebrow">{t.demo.eyebrow}</span>
           <h1>{t.demo.title}</h1>
           <p className="lead">{t.demo.sub}</p>
           <div className="demo-toolbar">
-            <button
-              type="button"
-              className="btn btn-primary"
+            <Button
+              variant="primary"
               onClick={() => { setDefects(generateDefects()); setHovered(null) }}
             >
               {t.demo.simulate}
-            </button>
+            </Button>
             <span className="demo-meta">
               {t.demo.rollInfo} · <strong>{defects.length}</strong> {t.demo.defectsDetected}
             </span>
@@ -162,7 +155,7 @@ export default function DemoPage() {
             <div className="map-legend">
               {DEFECT_TYPES.map((type) => (
                 <span className="legend-item" key={type}>
-                  <i style={{ background: DEFECT_COLORS[type] }} />
+                  <i className={`defect-${type}`} />
                   {t.demo.types[type]} ({counts[type] || 0})
                 </span>
               ))}
@@ -193,7 +186,7 @@ export default function DemoPage() {
                       <td>{d.y}</td>
                       <td>
                         <span className="type-cell">
-                          <i style={{ background: DEFECT_COLORS[d.type] }} />
+                          <i className={`defect-${d.type}`} />
                           {t.demo.types[d.type]}
                         </span>
                       </td>
@@ -207,6 +200,6 @@ export default function DemoPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

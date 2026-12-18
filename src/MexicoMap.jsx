@@ -1,3 +1,4 @@
+import { useLanguage } from './i18n.jsx'
 import { MX_WIDTH, MX_HEIGHT, MX_OTHER_STATES, MX_NEIGHBOR_STATES, MX_HIGHLIGHT_STATE } from './mexicoMapData.js'
 
 // Manual label-position nudges: Puebla's area-weighted centroid lands almost on top of
@@ -10,12 +11,13 @@ const LABEL_OFFSET = {
 }
 
 export default function MexicoMap() {
+  const { t } = useLanguage()
   return (
     <svg
       className="mx-map"
       viewBox={`0 0 ${MX_WIDTH} ${MX_HEIGHT}`}
       role="img"
-      aria-label="Map of Mexico with Tlaxcala highlighted"
+      aria-label={t.ui.mapLabel}
     >
       <g className="mx-other">
         {MX_OTHER_STATES.map((s) => (

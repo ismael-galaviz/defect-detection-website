@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useLanguage, localeFor } from './i18n.jsx'
 import { Icon } from './icons.jsx'
+import { Button } from '@design/components'
 
 // Defaults mirror the worked examples from the source ROI guide (Guia_Ingeniero_Calidad_ROI.docx),
 // except lineSpeed — see the note on CALC.lineSpeed below for why that one was redesigned.
@@ -46,7 +47,7 @@ function CalcNumberInput({ id, value, onChange }) {
       : Number(value).toLocaleString(localeFor(lang), { maximumFractionDigits: 4 })
 
   return (
-    <input
+    <input className="vx-field__control"
       id={id}
       type="text"
       inputMode="decimal"
@@ -80,7 +81,7 @@ function CalcSection({ section, values, onFieldChange, result, resultLabel, form
       <div className="calc-fields">
         {section.fields.map((f) => (
           <div className="form-row" key={f.key}>
-            <label htmlFor={`${section.id}-${f.key}`}>
+            <label className="vx-field__label" htmlFor={`${section.id}-${f.key}`}>
               {f.label}{MONEY_FIELD_KEYS.has(f.key) ? ` (${currency})` : ''}
             </label>
             <CalcNumberInput
@@ -134,7 +135,7 @@ export default function CalculatorPage() {
   }
 
   return (
-    <main>
+    <div>
       <section className="demo-hero">
         <div className="container">
           <span className="eyebrow">{c.eyebrow}</span>
@@ -147,8 +148,8 @@ export default function CalculatorPage() {
         <div className="container">
           <div className="calc-currency">
             <div className="form-row">
-              <label htmlFor="calc-currency">{c.currencyLabel}</label>
-              <select id="calc-currency" value={currency} onChange={(e) => setCurrency(e.target.value)}>
+              <label className="vx-field__label" htmlFor="calc-currency">{c.currencyLabel}</label>
+              <select className="vx-field__control" id="calc-currency" value={currency} onChange={(e) => setCurrency(e.target.value)}>
                 {c.currencyOptions.map((g) => (
                   g.group ? (
                     <optgroup key={g.group} label={g.group}>
@@ -192,7 +193,7 @@ export default function CalculatorPage() {
               <p className="field-hint">{c.sendResults.success}</p>
             ) : (
               <form className="calc-send-form" onSubmit={handleSendResults}>
-                <input
+                <input className="vx-field__control"
                   type="text"
                   value={sendName}
                   onChange={(e) => setSendName(e.target.value)}
@@ -200,7 +201,7 @@ export default function CalculatorPage() {
                   aria-label={c.sendResults.name}
                   required
                 />
-                <input
+                <input className="vx-field__control"
                   type="email"
                   value={sendEmail}
                   onChange={(e) => setSendEmail(e.target.value)}
@@ -208,7 +209,7 @@ export default function CalculatorPage() {
                   aria-label={c.sendResults.email}
                   required
                 />
-                <button type="submit" className="btn btn-outline">{c.sendResults.submit}</button>
+                <Button type="submit">{c.sendResults.submit}</Button>
               </form>
             )}
           </div>
@@ -233,6 +234,6 @@ export default function CalculatorPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

@@ -1,0 +1,18 @@
+{
+  "version": "1.2.0",
+  "files": {
+    "src/tokens.css": "379d46d3f87d8cfac2c2a6c7749247d6d7dc6c54489e5b394b4e7adeb2a3577a",
+    "src/base.css": "e8a4091af5745224a1038d5b995057883c181243914e0fbb70b581362dfd39c9",
+    "src/patterns.css": "efb9ff0807f25792b63895bd3e9953db592294a0da2d1582e93a54e719918ee2",
+    "src/components.tsx": "6ec691d4c24b8476ce54c786c6e7d05d9480ddf3520868bc1e3ff2ae02226f7a",
+    "src/status.ts": "0a9395d106fbc6284caae95006c740b5c335c64db50a73e2a9b22c9c9e3fa1cb",
+    "src/format.ts": "123a2c71c375f4ec0ad3b9a5f3ae0c08d81c6c4306ba9729bb4e3f433d41d6e0",
+    "src/glossary.ts": "4d5a709914d798df4888f7a356f4f41e68a008a64094ce1b951fc1652c4e7350",
+    "src/contrast.ts": "58ec59f52eda9314fb3fa1678f12b34180976a65088278f6e5cebdca1fc2c453",
+    "src/tokensParser.ts": "208b830b6e4a29064300b85341cc415839afeb735434fe11038ea058a27b829a",
+    "src/vite-env.d.ts": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+    "check/check.ts": "827918ccf92ecab6fc68e81f28bb36960e1269d5ea395d5d44d6a58226f49109",
+    "check/cli.ts": "8e3061970fef2b8ad319ec2ee4c19a60e0a0b0ccbe8c637a2ebaa55fb2e7f311",
+    "check/release.ts": "e1300c874f535e629d2637666b08761315605f951ffdab66602413fb580eb22b"
+  }
+}

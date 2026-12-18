@@ -4,7 +4,7 @@ export default function PrivacyPolicyPage() {
   const { t } = useLanguage()
   const p = t.privacyPage
   return (
-    <main>
+    <div>
       <section className="demo-hero">
         <div className="container">
           <span className="eyebrow">{p.eyebrow}</span>
@@ -29,6 +29,6 @@ export default function PrivacyPolicyPage() {
           ))}
         </div>
       </section>
-    </main>
+    </div>
   )
 }

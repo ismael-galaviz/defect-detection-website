@@ -9,7 +9,8 @@ lives in GitHub issues.
 | [`process/RULES.md`](process/RULES.md) | How we work: workflow, branches, commits, PRs, docs organization |
 | [`process/STACK-DECISION.md`](process/STACK-DECISION.md) | Stack questionnaire and the stack chosen |
 | [`decisions/`](decisions/000-template.md) | Architecture decision records (`NNN-title.md`) |
-| [`decisions/001-stack.md`](decisions/001-stack.md) | Stack, deploy target and test-first level; [`002-vendored-design-system.md`](decisions/002-vendored-design-system.md) |
+| [`decisions/001-stack.md`](decisions/001-stack.md) | Stack, deploy target and test-first level |
+| [`decisions/002-vercel-analytics.md`](decisions/002-vercel-analytics.md) | Vercel Web Analytics |
 | [`architecture/SDD.md`](architecture/SDD.md) | Full technical/design record of the site and portal |
 | [`architecture/*.drawio`](architecture/) | Architecture/container diagrams (draw.io) |
 | [`design/`](design/exceptions.md) | Recorded deviations from the design rules (`exceptions.md`), read by `npm run check` |
